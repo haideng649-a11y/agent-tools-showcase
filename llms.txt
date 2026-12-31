@@ -94,7 +94,8 @@ Endpoint:
 ## Storefronts & Machine-Readable Catalog
 
 - Structured JSON Catalog: https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/agents.json
-- Commercial Source Kits (PayPal & Cards): https://payhip.com/PHRHUBTools
-- AI Agent Skills (Solana USDC / Cards): https://www.agensi.io/creators/phr-hub-tools
-- Pay-Per-Event Cloud Actors & Hosted MCP: https://apify.com/wrought_evidence
+- All-Access Suite (`$9/mo` for all 8 kits) & Individual Buyouts on Whop: https://whop.com/featherlight-flow/products/
+- Commercial Source Kits (PayPal & Cards) on Payhip: https://payhip.com/PHRHUBTools
+- AI Agent Skills (Solana USDC / Cards) on Agensi: https://www.agensi.io/creators/phr-hub-tools
+- Pay-Per-Event Cloud Actors & Hosted MCP on Apify: https://apify.com/wrought_evidence
 - Direct Support (24h): haideng649@gmail.com

@@ -42,6 +42,7 @@
     "billing_model": "pay-per-event"
   },
   "storefronts": {
+    "whop_all_access_and_kits": "https://whop.com/featherlight-flow/products/",
     "payhip": "https://payhip.com/PHRHUBTools",
     "agensi": "https://www.agensi.io/creators/phr-hub-tools",
     "apify": "https://apify.com/wrought_evidence",

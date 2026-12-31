@@ -3,6 +3,7 @@
 [![MCP Ready](https://img.shields.io/badge/MCP-Apify%20Hosted%20%7C%20Universal-0ea5e9)](https://mcp.apify.com)
 [![llms.txt](https://img.shields.io/badge/AI%20Discovery-llms.txt%20%7C%20agents.json-8b5cf6)](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/llms.txt)
 [![Payhip Store](https://img.shields.io/badge/Buy%20Source%20Kits-Payhip%20Store-10b981)](https://payhip.com/PHRHUBTools)
+[![Whop Suite](https://img.shields.io/badge/All--Access%20%249%2Fmo-Whop%20Store-f97316)](https://whop.com/featherlight-flow/products/)
 [![Agensi Skills](https://img.shields.io/badge/AI%20Agent%20Skills-Agensi%20Creator-6366f1)](https://www.agensi.io/creators/phr-hub-tools)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20Commercial-10b981)](#privacy-continuous-updates--direct-support)
 [![Privacy Policy](https://img.shields.io/badge/Privacy-Zero%20Custody%20%26%20Local--First-6366f1)](https://github.com/haideng649-a11y/agent-tools-showcase/blob/main/PRIVACY.md)
@@ -13,7 +14,7 @@ A curated suite of **12 fast, deterministic, read-only & local-first developer t
 - **Token-saving deterministic engines** — Run exact Python/TypeScript/FFmpeg/Canvas verification in milliseconds instead of burning 50K–120K LLM tokens on fragile guesses.
 - **Machine-readable AI discovery built in** — Direct [`llms.txt`](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/llms.txt) and [`agents.json`](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/agents.json) manifests so any AI coding agent or multi-agent router discovers exact trigger intents and connection endpoints immediately.
 - **Zero custody, zero sensitive data collection** — Read-only public feeds or 100% local execution.
-- **Pay-per-use first, flexible commercial buyout & subscription options** — Pay per real scan/verification on Apify Store & Hosted MCP (zero charge on errors), install `SKILL.md` agent packages on **[Agensi (`PHR-HUB Tools`)](https://www.agensi.io/creators/phr-hub-tools)**, or buy full self-hosted commercial source kits on **[Payhip Store (`PHR-HUB Tools`)](https://payhip.com/PHRHUBTools)** (PayPal & Credit/Debit Cards).
+- **Pay-per-use first, flexible commercial buyout & subscription options** — Pay per real scan/verification on Apify Store & Hosted MCP (zero charge on errors), install `SKILL.md` agent packages on **[Agensi (`PHR-HUB Tools`)](https://www.agensi.io/creators/phr-hub-tools)**, subscribe to **all 8 commercial kits for `$9/mo` (or buy individually)** on **[Whop (`PHR-HUB Tools`)](https://whop.com/featherlight-flow/products/)**, or buy individual kits on **[Payhip Store](https://payhip.com/PHRHUBTools)** (PayPal & Credit/Debit Cards).
 - **Actively maintained** — Continuously updated for upstream API/SDK changes. Questions, bug reports, or custom requests: **haideng649@gmail.com**.
 
 ---
@@ -200,5 +201,5 @@ Deterministic **6-check webhook security auditor** (raw-byte HMAC-SHA256, tamper
 ## Privacy, Continuous Updates & Direct Support
 
 - **Privacy Policy**: Read our full zero-custody, local-first commitment in [`PRIVACY.md`](https://github.com/haideng649-a11y/agent-tools-showcase/blob/main/PRIVACY.md).
-- **Storefront**: Browse all self-hosted commercial source kits at **[payhip.com/PHRHUBTools](https://payhip.com/PHRHUBTools)**.
+- **Storefront**: Buy individual commercial source kits at **[payhip.com/PHRHUBTools](https://payhip.com/PHRHUBTools)** or unlock **all 8 kits for `$9/mo` (or buy individually)** at **[whop.com/featherlight-flow/products](https://whop.com/featherlight-flow/products/)**.
 - **Continuous Updates & Support**: Every tool, plugin, and Actor in this suite is actively maintained and continuously optimized. Questions, bugs, or custom integration requests: **haideng649@gmail.com** (typical reply within 24 hours).
