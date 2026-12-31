@@ -18,7 +18,7 @@ A curated suite of **fast, deterministic, read-only & local-first developer tool
 | :--- | :--- | :--- | :--- |
 | **[VaultLens](#1-vaultlens--hyperliquid-vault-risk--drawdown-screener)** | Filters out closed, micro-TVL, & fake-APR blow-up Hyperliquid vaults | [Apify Store](https://apify.com/wrought_evidence/vaultlens-hyperliquid-vault-screener) · Apify MCP | Free tier + `$0.01/run` |
 | **[BountyScout](#2-bountyscout--paid-oss--web3-bounty-aggregator)** | Strips spam repos, CI bots, pre-assigned & trap bounties | [Apify Store](https://apify.com/wrought_evidence/bountyscout-paid-oss-web3-bounties) · Apify MCP | 20 free + `$0.005/bounty` |
-| **[AgentGuard & ShadowSave](#3-agentguard--shadowsave--ai-loop-breaker--shadow-git)** | Stops AI infinite retry loops + snapshots code without touching `.git` | [Open VSX](https://open-vsx.org/extension/agentguard/agentguard-shadowsave) · Source Kit | **Free** Core · `$9` Pro |
+| **[AgentGuard & ShadowSave](#3-agentguard--shadowsave--ai-loop-breaker--shadow-git)** | Stops AI infinite retry loops + snapshots code without touching `.git` | [Open VSX](https://open-vsx.org/extension/agentguard/agentguard-shadowsave) · [Pro Checkout](https://checkout.freemius.com/app/52078/plan/92506/licenses/1/) | **Free** Core · `$8.99` Pro |
 | **[PureWhiteQA](#4-purewhiteqa--zero-llm-ecommerce-white-background-auditor)** | Zero-LLM `#FFFFFF` compliance check, halo/shadow-cliff QA & fixer | [Apify Store](https://apify.com/wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor) · Edge Add-ons | 50 free (`$0.004/img`) · Free 5/day Edge |
 | **[SolPayGuard](#5-solpayguard--12-state-read-only-solana-pay-verifier)** | Catches fake USDC mints, 1-lamport drift, rollbacks & replay attacks | [Apify Store](https://apify.com/wrought_evidence/solpayguard-solana-pay-verifier) · Glama MCP · Framer/Notion | 50 free (`$0.005/verify`) · `$14` UI Kit |
 
@@ -64,7 +64,7 @@ Stop paying API credits for AI coding agents stuck in infinite retry loops—and
 - **AgentGuard Loop-Breaker Hook**: Zero-dependency Python 3.9+ circuit breaker (`PreToolUse` / `Stop`) for **Claude Code, Cursor, Windsurf, and CLI runners**. Blocks `5x` identical tool loops, `6x` unmodified file re-reads, and excessive per-turn Vision image reads.
 - **IDE Commands**: `Cmd+Alt+G` / `Ctrl+Alt+G` instant checkpoint, status bar counter (`ShadowSave: N`), and 1-click hook installer.
 
-> **Distribution**: Free Core Edition (`.vsix` for Cursor, Windsurf, VSCodium, VS Code) · Pro Auto-Save License (`$9` one-time) · Full TypeScript + Python Commercial Source Bundle (`$15`)
+> **Distribution**: [Free Core on Open VSX](https://open-vsx.org/extension/agentguard/agentguard-shadowsave) · [Pro Auto-Save Lifetime License (`$8.99` one-time)](https://checkout.freemius.com/app/52078/plan/92506/licenses/1/)
 
 ---
 
@@ -81,7 +81,7 @@ Using multimodal LLMs to inspect product photos for marketplace compliance is sl
 5. **`resolution_check`**: Confirms `>= 1000px` longest edge for marketplace zoom eligibility.
 - **Lossless Edge-Connected Auto-Fix**: Linearly pushes only 4-edge-connected outer background pixels (`[215..bg] -> [215..255]`) to `#FFFFFF`, keeping white product surfaces 100% intact.
 
-> **Launch on Apify Store**: [wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor](https://apify.com/wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor) (First 50 images free, `$0.004/image` after) · **Browser Extension**: 100% local HTML5 Canvas (`storage`-only permission, zero uploads, 5 free/day)
+> **Launch on Apify Store**: [wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor](https://apify.com/wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor) (First 50 images free, `$0.004/image` after) · **Browser Extension**: 100% local HTML5 Canvas (`storage`-only permission, zero uploads, 5 free/day) · [Pro Batch License (`$6.99/mo` or `$18.99` lifetime)](https://checkout.freemius.com/app/52082/plan/92508/licenses/1/)
 
 ---
 
