@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0.0",
+  "publisher": "PHR-HUB Tools",
+  "support_email": "haideng649@gmail.com",
+  "actively_maintained": true,
+  "homepage": "https://github.com/haideng649-a11y/agent-tools-showcase",
+  "llms_txt": "https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/llms.txt",
+  "supported_ai_platforms": [
+    "Claude Code",
+    "Claude Desktop",
+    "Cursor",
+    "Windsurf",
+    "OpenAI Codex CLI",
+    "ChatGPT Actions",
+    "Google Antigravity",
+    "GitHub Copilot (MCP)",
+    "Cline",
+    "Roo Code",
+    "Continue.dev",
+    "Goose",
+    "Aider",
+    "Zed",
+    "JetBrains AI",
+    "OpenClaw / ClawHub",
+    "Agensi",
+    "n8n AI Agents",
+    "Dify",
+    "Coze",
+    "LangChain / LangGraph",
+    "CrewAI",
+    "AutoGen",
+    "LlamaIndex",
+    "Vercel AI SDK",
+    "OpenAI Agents SDK",
+    "Coinbase AgentKit",
+    "ElizaOS"
+  ],
+  "hosted_mcp": {
+    "provider": "Apify Hosted MCP",
+    "transport": "streamable-http",
+    "url": "https://mcp.apify.com/?tools=actors,wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync",
+    "billing_model": "pay-per-event"
+  },
+  "storefronts": {
+    "payhip": "https://payhip.com/PHRHUBTools",
+    "agensi": "https://www.agensi.io/creators/phr-hub-tools",
+    "apify": "https://apify.com/wrought_evidence",
+    "vscode_marketplace": "https://marketplace.visualstudio.com/publishers/phr-hubtools",
+    "open_vsx": "https://open-vsx.org/namespace/agentguard"
+  },
+  "tools": [
+    {
+      "id": "benchguard",
+      "name": "BenchGuard",
+      "tagline": "Your eval is leaking. Catch SWE-bench/Docker test leakage, USER root escapes, assert True cheats & nop>0 reward hacking.",
+      "trigger_intents": [
+        "audit SWE-bench or Terminal-Bench task for test leakage",
+        "check Dockerfile for COPY tests or USER root escape",
+        "run AST mutation strength gate on evaluation tests",
+        "verify nop=0.0 and oracle=1.0 traces with SHA-256 receipt"
+      ],
+      "protocols": ["CLI", "HTTP JSON API", "x402", "SKILL.md"],
+      "channels": {
+        "payhip_kit": "https://payhip.com/b/uq8zX",
+        "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
+      },
+      "pricing": { "commercial_kit_usd": 29, "agensi_skill_usd": 19, "api_per_audit_usd": 0.15 }
+    },
+    {
+      "id": "studiofx",
+      "name": "StudioFX Cutout & Shadow",
+      "tagline": "rembg cut it out. StudioFX makes it sellable. Pure-CPU halo removal, physical ground shadows & 3D promo badges.",
+      "trigger_intents": [
+        "add realistic studio ground shadow to transparent PNG cutout",
+        "remove rembg cutout edge halos and dust specks",
+        "batch render Amazon #FFFFFF product shots on CPU without GPU"
+      ],
+      "protocols": ["CLI", "HTTP JSON API", "x402", "SKILL.md"],
+      "channels": {
+        "payhip_kit": "https://payhip.com/b/1SXuU",
+        "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
+      },
+      "pricing": { "commercial_kit_usd": 19, "agensi_skill_usd": 12, "api_per_image_usd": 0.02 }
+    },
+    {
+      "id": "unitecon-adbleed",
+      "name": "UnitEcon & AdBleed Guard",
+      "tagline": "See the break-even ROAS you actually need after returns. Post-return r/(1-r) math + Amazon/Google/EU PPC auditor.",
+      "trigger_intents": [
+        "calculate post-return break-even ROAS and safe max CPA",
+        "audit Amazon Ads or Google Ads search term CSV for bleeding keywords",
+        "export OWASP formula-safe negative keyword CSV",
+        "audit Amazon Shopify TikTok listing titles for duplicate stems"
+      ],
+      "protocols": ["CLI", "HTTP JSON API", "x402", "SKILL.md", "Docker"],
+      "channels": {
+        "payhip_kit": "https://payhip.com/b/72rfi",
+        "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
+      },
+      "pricing": { "commercial_kit_usd": 19, "agensi_skill_usd": 12, "api_per_audit_usd": 0.02 }
+    },
+    {
+      "id": "councilaudit",
+      "name": "CouncilAudit",
+      "tagline": "Catch AI-invented file:line citations before paying a reviewer model, slice untrusted-fenced diff excerpts & enforce Freeze-Green lock.",
+      "trigger_intents": [
+        "verify file:line citations in AI code review or PR description",
+        "slice minimal verbatim code excerpts from unified git diff to cut review tokens",
+        "prevent Round 2 edits from regressing passing Round 1 review criteria"
+      ],
+      "protocols": ["CLI", "HTTP JSON API", "x402", "SKILL.md", "SQLite WAL", "Docker"],
+      "channels": {
+        "payhip_kit": "https://payhip.com/b/UhjEl",
+        "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
+      },
+      "pricing": { "commercial_kit_usd": 19, "agensi_skill_usd": 15, "api_per_audit_usd": 0.05 }
+    },
+    {
+      "id": "purewhiteqa",
+      "name": "PureWhiteQA",
+      "tagline": "35ms deterministic Amazon pure-white #FFFFFF checker & lossless edge-connected auto-fixer.",
+      "trigger_intents": [
+        "check if product photo passes Amazon pure white #FFFFFF requirements",
+        "detect gray border halos or shadow cliffs on product images",
+        "losslessly fix off-white e-commerce background without washing out white products"
+      ],
+      "protocols": ["Apify Hosted MCP", "Apify API", "CLI", "Browser Extension", "SKILL.md"],
+      "channels": {
+        "apify_mcp": "https://apify.com/wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor",
+        "payhip_kit": "https://payhip.com/b/VN3R5",
+        "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools",
+        "freemius_pro": "https://checkout.freemius.com/app/52082/plan/92508/licenses/1/"
+      },
+      "pricing": { "apify_audit_usd": 0.008, "apify_fix_usd": 0.02, "commercial_kit_usd": 19, "agensi_skill_usd": 9, "pro_monthly_usd": 6.99, "pro_lifetime_usd": 18.99 }
+    },
+    {
+      "id": "agentguard-shadowsave",
+      "name": "AgentGuard & ShadowSave",
+      "tagline": "1-click AI multi-file undo without touching .git + PreToolUse/Stop retry-loop breaker.",
+      "trigger_intents": [
+        "undo broken AI multi-file code edits without modifying git history",
+        "stop coding agent infinite retry loop burning API tokens"
+      ],
+      "protocols": ["VS Code Extension", "Open VSX Extension", "PreToolUse/Stop Hook", "SKILL.md"],
+      "channels": {
+        "vscode": "https://marketplace.visualstudio.com/items?itemName=phr-hubtools.agentguard-shadowsave",
+        "open_vsx": "https://open-vsx.org/extension/agentguard/agentguard-shadowsave",
+        "freemius_pro": "https://checkout.freemius.com/app/52078/plan/92506/licenses/1/",
+        "payhip_kit": "https://payhip.com/b/lLRgx",
+        "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
+      },
+      "pricing": { "core": "free", "pro_monthly_usd": 2.99, "pro_lifetime_usd": 8.99, "commercial_kit_usd": 19, "agensi_skill_usd": 9 }
+    },
+    {
+      "id": "agentproof-gate",
+      "name": "AgentProof Gate",
+      "tagline": "Free Stop-Gate hook verifying real test execution before an agent claims tests pass.",
+      "trigger_intents": [
+        "verify coding agent actually ran tests before saying tests pass",
+        "enforce 2-strike freeze lock on failing automated edits"
+      ],
+      "protocols": ["VS Code Extension", "Open VSX Extension", "Stop Hook", "SKILL.md"],
+      "channels": {
+        "vscode": "https://marketplace.visualstudio.com/items?itemName=phr-hubtools.agentproof-gate",
+        "open_vsx": "https://open-vsx.org/extension/agentguard/agentproof-gate",
+        "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
+      },
+      "pricing": { "community_edition": "free" }
+    },
+    {
+      "id": "vaultlens",
+      "name": "VaultLens",
+      "tagline": "Screen 9,000+ Hyperliquid vaults in seconds, filtering out closed, micro-TVL & fake-APR blow-ups.",
+      "trigger_intents": [
+        "screen Hyperliquid vaults by TVL drawdown and verified APR",
+        "filter out closed or high-drawdown Hyperliquid vaults"
+      ],
+      "protocols": ["Apify Hosted MCP", "Apify API"],
+      "channels": {
+        "apify_mcp": "https://apify.com/wrought_evidence/vaultlens-hyperliquid-vault-screener"
+      },
+      "pricing": { "apify_per_scan_usd": 0.03 }
+    },
+    {
+      "id": "bountyscout",
+      "name": "BountyScout",
+      "tagline": "Find genuine open USD/USDC OSS & Web3 bounties from GitHub + Superteam with bots & traps stripped.",
+      "trigger_intents": [
+        "find open paid GitHub or Superteam Web3 bounties without spam or pre-assigned issues"
+      ],
+      "protocols": ["Apify Hosted MCP", "Apify API"],
+      "channels": {
+        "apify_mcp": "https://apify.com/wrought_evidence/bountyscout-paid-oss-web3-bounties"
+      },
+      "pricing": { "apify_per_bounty_usd": 0.02 }
+    },
+    {
+      "id": "solpayguard",
+      "name": "SolPayGuard",
+      "tagline": "12-state zero-custody Solana Pay verifier catching fake USDC mints, 1-lamport drift & replay attacks.",
+      "trigger_intents": [
+        "verify Solana Pay USDC or SOL payment finality and mint authenticity",
+        "detect spoofed SPL tokens or replay attacks on Solana checkout"
+      ],
+      "protocols": ["Apify Hosted MCP", "Apify API", "Framer Component", "Notion Ledger"],
+      "channels": {
+        "apify_mcp": "https://apify.com/wrought_evidence/solpayguard-solana-pay-verifier",
+        "payhip_kit": "https://payhip.com/b/BkvNd"
+      },
+      "pricing": { "apify_per_tx_usd": 0.02, "commercial_kit_usd": 19 }
+    },
+    {
+      "id": "frameaudit-beatcut",
+      "name": "FrameAudit & BeatCut",
+      "tagline": "FFmpeg QA engine catching AI video black/frozen frames, clipping & computing beat-sync cut markers.",
+      "trigger_intents": [
+        "check AI generated video for black frames frozen frames or audio clipping",
+        "extract millisecond audio beat cut markers and QA contact sheet"
+      ],
+      "protocols": ["Apify Hosted MCP", "Apify API"],
+      "channels": {
+        "apify_mcp": "https://apify.com/wrought_evidence/frameaudit-video-qa-beat-sync"
+      },
+      "pricing": { "apify_per_video_usd": 0.05 }
+    },
+    {
+      "id": "safehook",
+      "name": "SafeHook",
+      "tagline": "Deterministic 6-check webhook security probe (HMAC, replay, NaN JSON, DNS-pinned SSRF) + Python SDK.",
+      "trigger_intents": [
+        "audit webhook endpoint for HMAC signature bypass replay attack or SSRF",
+        "harden Python webhook receiver against DNS rebinding and NaN JSON"
+      ],
+      "protocols": ["CLI", "HTTP JSON API", "Python SDK", "SKILL.md"],
+      "channels": {
+        "payhip_kit": "https://payhip.com/b/UcwPZ",
+        "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
+      },
+      "pricing": { "commercial_kit_usd": 15, "agensi_skill_usd": 9, "api_per_probe_usd": 0.02 }
+    }
+  ]
+}

@@ -1,16 +1,19 @@
 # Agent Tools Showcase — Deterministic Utilities for AI Agents, Traders & E-Commerce
 
-[![MCP Ready](https://img.shields.io/badge/MCP-Apify%20Hosted%20%7C%20Glama-0ea5e9)](https://mcp.apify.com)
+[![MCP Ready](https://img.shields.io/badge/MCP-Apify%20Hosted%20%7C%20Universal-0ea5e9)](https://mcp.apify.com)
+[![llms.txt](https://img.shields.io/badge/AI%20Discovery-llms.txt%20%7C%20agents.json-8b5cf6)](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/llms.txt)
 [![Payhip Store](https://img.shields.io/badge/Buy%20Source%20Kits-Payhip%20Store-10b981)](https://payhip.com/PHRHUBTools)
 [![Agensi Skills](https://img.shields.io/badge/AI%20Agent%20Skills-Agensi%20Creator-6366f1)](https://www.agensi.io/creators/phr-hub-tools)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20Commercial-10b981)](#privacy-continuous-updates--direct-support)
 [![Privacy Policy](https://img.shields.io/badge/Privacy-Zero%20Custody%20%26%20Local--First-6366f1)](https://github.com/haideng649-a11y/agent-tools-showcase/blob/main/PRIVACY.md)
 
-A curated suite of **12 fast, deterministic, read-only & local-first developer tools** built for autonomous AI agents (Claude Code, Cursor, Windsurf, Codex), AI eval teams, quantitative crypto researchers, video pipelines, and e-commerce sellers.
+A curated suite of **12 fast, deterministic, read-only & local-first developer tools** designed to **cut LLM token waste by 90%+** and plug cleanly into **every major AI Agent, IDE & workflow platform**:
+**Claude Code · Claude Desktop · Cursor · Windsurf · OpenAI Codex CLI · ChatGPT Actions · Google Antigravity · GitHub Copilot (MCP) · Cline · Roo Code · Continue.dev · Goose · Aider · Zed · JetBrains AI · OpenClaw / ClawHub · Agensi · n8n · Dify · Coze · LangChain / LangGraph · CrewAI · AutoGen · LlamaIndex · Vercel AI SDK · Coinbase AgentKit · ElizaOS**.
 
-- **Zero headless browser bloat** — Lightweight Python/TypeScript/FFmpeg/Canvas engines running in milliseconds to seconds.
+- **Token-saving deterministic engines** — Run exact Python/TypeScript/FFmpeg/Canvas verification in milliseconds instead of burning 50K–120K LLM tokens on fragile guesses.
+- **Machine-readable AI discovery built in** — Direct [`llms.txt`](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/llms.txt) and [`agents.json`](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/agents.json) manifests so any AI coding agent or multi-agent router discovers exact trigger intents and connection endpoints immediately.
 - **Zero custody, zero sensitive data collection** — Read-only public feeds or 100% local execution.
-- **Pay-per-use first, flexible commercial buyout & subscription options** — Pay per real scan/verification on Apify Store & MCP (zero charge on errors/empty demos), install `SKILL.md` agent packages on **[Agensi (`PHR-HUB Tools`)](https://www.agensi.io/creators/phr-hub-tools)**, or buy full self-hosted commercial source kits on **[Payhip Store (`PHR-HUB Tools`)](https://payhip.com/PHRHUBTools)** (PayPal & Credit/Debit Cards).
+- **Pay-per-use first, flexible commercial buyout & subscription options** — Pay per real scan/verification on Apify Store & Hosted MCP (zero charge on errors), install `SKILL.md` agent packages on **[Agensi (`PHR-HUB Tools`)](https://www.agensi.io/creators/phr-hub-tools)**, or buy full self-hosted commercial source kits on **[Payhip Store (`PHR-HUB Tools`)](https://payhip.com/PHRHUBTools)** (PayPal & Credit/Debit Cards).
 - **Actively maintained** — Continuously updated for upstream API/SDK changes. Questions, bug reports, or custom requests: **haideng649@gmail.com**.
 
 ---
@@ -169,18 +172,28 @@ Deterministic **6-check webhook security auditor** (raw-byte HMAC-SHA256, tamper
 
 ---
 
-## One-Click AI Agent Integration via Hosted Apify MCP (`mcp.apify.com`)
+## Universal AI Agent & Workflow Integration (MCP · Skills · HTTP · CLI)
+
+### 1. Hosted MCP (Claude Code/Desktop, Cursor, Windsurf, VS Code Copilot, Cline, Roo Code, Goose, Zed, Antigravity)
 
 ```json
 {
   "mcpServers": {
-    "apify-agent-tools": {
+    "phr-hub-agent-tools": {
       "type": "http",
       "url": "https://mcp.apify.com/?tools=actors,wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync"
     }
   }
 }
 ```
+
+### 2. Multi-Agent Frameworks & Automation Nodes (n8n · Dify · Coze · LangChain · CrewAI · AutoGen · OpenClaw · AgentKit · ElizaOS)
+
+- **Point any AI router or agent crawler directly to our machine-readable manifests**:
+  - `https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/llms.txt`
+  - `https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/agents.json`
+- **`SKILL.md` Native Agents** (`Claude Code`, `Cursor`, `Windsurf`, `Codex CLI`, `OpenClaw / ClawHub`, `Agensi`): Install directly from **[agensi.io/creators/phr-hub-tools](https://www.agensi.io/creators/phr-hub-tools)**.
+- **n8n / Dify / Coze / ChatGPT Actions / LangChain / CrewAI / CI Pipelines**: Invoke the pay-per-event Apify HTTP endpoints directly or self-host any tool's zero-dependency CLI / Docker HTTP JSON API from **[payhip.com/PHRHUBTools](https://payhip.com/PHRHUBTools)**.
 
 ---
 
