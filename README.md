@@ -2,32 +2,35 @@
 
 [![MCP Ready](https://img.shields.io/badge/MCP-Apify%20Hosted%20%7C%20Glama-0ea5e9)](https://mcp.apify.com)
 [![Payhip Store](https://img.shields.io/badge/Buy%20Source%20Kits-Payhip%20Store-10b981)](https://payhip.com/PHRHUBTools)
+[![Agensi Skills](https://img.shields.io/badge/AI%20Agent%20Skills-Agensi%20Creator-6366f1)](https://www.agensi.io/creators/phr-hub-tools)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20Commercial-10b981)](#privacy-continuous-updates--direct-support)
 [![Privacy Policy](https://img.shields.io/badge/Privacy-Zero%20Custody%20%26%20Local--First-6366f1)](https://github.com/haideng649-a11y/agent-tools-showcase/blob/main/PRIVACY.md)
 
-A curated suite of **10 fast, deterministic, read-only & local-first developer tools** built for autonomous AI agents (Claude Code, Cursor, Windsurf, Codex), AI eval teams, quantitative crypto researchers, video pipelines, and e-commerce sellers.
+A curated suite of **12 fast, deterministic, read-only & local-first developer tools** built for autonomous AI agents (Claude Code, Cursor, Windsurf, Codex), AI eval teams, quantitative crypto researchers, video pipelines, and e-commerce sellers.
 
 - **Zero headless browser bloat** — Lightweight Python/TypeScript/FFmpeg/Canvas engines running in milliseconds to seconds.
 - **Zero custody, zero sensitive data collection** — Read-only public feeds or 100% local execution.
-- **Pay-per-use first, flexible commercial buyout & subscription options** — Pay per real scan/verification on Apify Store & MCP (zero charge on errors/empty demos), or buy full self-hosted commercial source kits on **[Payhip Store (`PHR-HUB Tools`)](https://payhip.com/PHRHUBTools)** (PayPal & Credit/Debit Cards).
+- **Pay-per-use first, flexible commercial buyout & subscription options** — Pay per real scan/verification on Apify Store & MCP (zero charge on errors/empty demos), install `SKILL.md` agent packages on **[Agensi (`PHR-HUB Tools`)](https://www.agensi.io/creators/phr-hub-tools)**, or buy full self-hosted commercial source kits on **[Payhip Store (`PHR-HUB Tools`)](https://payhip.com/PHRHUBTools)** (PayPal & Credit/Debit Cards).
 - **Actively maintained** — Continuously updated for upstream API/SDK changes. Questions, bug reports, or custom requests: **haideng649@gmail.com**.
 
 ---
 
-## Product Lineup at a Glance (10 Production-Hardened Tools)
+## Product Lineup at a Glance (12 Production-Hardened Tools)
 
 | # | Tool | What It Solves | Live Channels | Pricing |
 | :-: | :--- | :--- | :--- | :--- |
-| **1** | **[BenchGuard](#1-benchguard--ai-eval-anti-cheat-leak--mutation-auditor)** | *"Your eval is leaking."* Catches SWE-bench/Docker `COPY tests/`, `USER root`, `assert True` & `nop>0` cheats | **[Buy Source Kit (Payhip)](https://payhip.com/b/uq8zX)** · HTTP/x402 Ready | **`$29`** Commercial Kit · `$0.15/audit` API |
-| **2** | **[StudioFX Cutout & Shadow](#2-studiofx-cutout--shadow--product-shadow-halo-fix--3d-badges)** | *"rembg cut it out. StudioFX makes it sellable."* Pure-CPU halo removal, physical ground shadows & 3D badges | **[Buy Source Kit (Payhip)](https://payhip.com/b/1SXuU)** · HTTP/x402 Ready | **`$19`** Commercial Kit · `$0.02/img` API |
-| **3** | **[PureWhiteQA](#3-purewhiteqa--amazon-pure-white-ffffff-image-checker--fixer)** | Zero-LLM `#FFFFFF` compliance audit, halo/shadow-cliff QA & lossless edge-connected auto-fix | [Apify Store](https://apify.com/wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor) · **[Payhip Kit](https://payhip.com/b/VN3R5)** · [Pro Ext](https://checkout.freemius.com/app/52082/plan/92508/licenses/1/) | **`$0.008/audit` · `$0.02/fix`** · **`$19`** Kit · **`$6.99/mo` or `$18.99`** Ext Pro |
-| **4** | **[AgentGuard & ShadowSave](#4-agentguard--shadowsave--ai-undo--loop-guard)** | 1-click AI multi-file undo without touching `.git` + kills infinite retry loops | [VS Code](https://marketplace.visualstudio.com/items?itemName=phr-hubtools.agentguard-shadowsave) · [Open VSX](https://open-vsx.org/extension/agentguard/agentguard-shadowsave) · [Pro](https://checkout.freemius.com/app/52078/plan/92506/licenses/1/) · **[Payhip Kit](https://payhip.com/b/lLRgx)** | **Free Core** · **`$2.99/mo` or `$8.99`** Pro · **`$19`** Source Kit |
-| **5** | **[AgentProof Gate](#5-agentproof-gate--test-verify-stop-hook)** | Stops Claude Code & Cursor from claiming "All tests pass!" when zero tests ran | [Open VSX](https://open-vsx.org/extension/agentguard/agentproof-gate) · VS Code (`phr-hubtools`) | **Free Community Edition** (MIT) |
-| **6** | **[VaultLens](#6-vaultlens--hyperliquid-vault-risk--drawdown-screener-9k)** | Filters out closed, micro-TVL & fake-APR blow-up Hyperliquid vaults (9K+ scanned) | [Apify Store](https://apify.com/wrought_evidence/vaultlens-hyperliquid-vault-screener) · Apify MCP | **`$0.03/vault-scan`** (Pay-Per-Event) |
-| **7** | **[BountyScout](#7-bountyscout--verified-oss--web3-bounties-no-bots-or-spam)** | Strips spam repos, CI bots, pre-assigned & trap bounties from GitHub + Superteam | [Apify Store](https://apify.com/wrought_evidence/bountyscout-paid-oss-web3-bounties) · Apify MCP | **`$0.02/verified-bounty`** (Pay-Per-Event) |
-| **8** | **[SolPayGuard](#8-solpayguard--solana-pay-anti-spoof-usdc--sol-verifier)** | Catches fake USDC mints, 1-lamport drift, rollbacks & replay attacks (12 states) | [Apify Store](https://apify.com/wrought_evidence/solpayguard-solana-pay-verifier) · **[Payhip Kit (Framer+Notion)](https://payhip.com/b/BkvNd)** | **`$0.02/tx-verified`** · **`$19`** Framer + Notion Kit |
-| **9** | **[FrameAudit & BeatCut](#9-frameaudit--beatcut--ai-video-black-frame-qa--audio-beat-sync)** | Catches AI video black/frozen frames, clipping & computes beat-sync cut markers | [Apify Store](https://apify.com/wrought_evidence/frameaudit-video-qa-beat-sync) · Apify MCP | **`$0.05/video-audited`** (Pay-Per-Event) |
-| **10** | **[SafeHook](#10-safehook--webhook-hmac-replay--ssrf-security-probe)** | Deterministic 6-check webhook security auditor (HMAC, replay, NaN JSON, DNS-pinned SSRF) | **[Buy Source SDK (Payhip)](https://payhip.com/b/UcwPZ)** | **`$15`** Commercial SDK · `$0.02/probe` |
+| **1** | **[BenchGuard](#1-benchguard--ai-eval-anti-cheat-leak--mutation-auditor)** | *"Your eval is leaking."* Catches SWE-bench/Docker `COPY tests/`, `USER root`, `assert True` & `nop>0` cheats | **[Payhip Kit](https://payhip.com/b/uq8zX)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$29`** Kit · **`$19`** Skill · `$0.15/audit` API |
+| **2** | **[StudioFX Cutout & Shadow](#2-studiofx-cutout--shadow--product-shadow-halo-fix--3d-badges)** | *"rembg cut it out. StudioFX makes it sellable."* Pure-CPU halo removal, physical ground shadows & 3D badges | **[Payhip Kit](https://payhip.com/b/1SXuU)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$19`** Kit · **`$12`** Skill · `$0.02/img` API |
+| **3** | **[UnitEcon & AdBleed Guard](#3-unitecon--adbleed-guard--post-return-roas--ppc-circuit-breaker)** | *"See the break-even ROAS you actually need after returns."* `r/(1-r)` margin math + Amazon/Google/EU PPC auditor | **[Payhip Kit](https://payhip.com/b/72rfi)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$19`** Kit · **`$12`** Skill · `$0.02/audit` API |
+| **4** | **[CouncilAudit](#4-councilaudit--pr-excerpt-slicer--freeze-green-regression-lock)** | *"Catch AI-invented `file:line` citations before paying a reviewer."* Anti-injection slicer + SQLite Freeze-Green lock | **[Payhip Kit](https://payhip.com/b/UhjEl)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$19`** Kit · **`$15`** Skill · `$0.05/audit` API |
+| **5** | **[PureWhiteQA](#5-purewhiteqa--amazon-pure-white-ffffff-image-checker--fixer)** | Zero-LLM `#FFFFFF` compliance audit, halo/shadow-cliff QA & lossless edge-connected auto-fix | [Apify Store](https://apify.com/wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor) · **[Payhip Kit](https://payhip.com/b/VN3R5)** · [Agensi](https://www.agensi.io/creators/phr-hub-tools) · [Pro Ext](https://checkout.freemius.com/app/52082/plan/92508/licenses/1/) | **`$0.008/$0.02`** · **`$19`** Kit · **`$9`** Skill · **`$6.99/mo`** Pro |
+| **6** | **[AgentGuard & ShadowSave](#6-agentguard--shadowsave--ai-undo--loop-guard)** | 1-click AI multi-file undo without touching `.git` + kills infinite retry loops | [VS Code](https://marketplace.visualstudio.com/items?itemName=phr-hubtools.agentguard-shadowsave) · [Open VSX](https://open-vsx.org/extension/agentguard/agentguard-shadowsave) · [Pro](https://checkout.freemius.com/app/52078/plan/92506/licenses/1/) · **[Payhip Kit](https://payhip.com/b/lLRgx)** · [Agensi](https://www.agensi.io/creators/phr-hub-tools) | **Free Core** · **`$2.99/mo` / `$8.99`** Pro · **`$19`** Kit · **`$9`** Skill |
+| **7** | **[AgentProof Gate](#7-agentproof-gate--test-verify-stop-hook)** | Stops Claude Code & Cursor from claiming "All tests pass!" when zero tests ran | [VS Code](https://marketplace.visualstudio.com/items?itemName=phr-hubtools.agentproof-gate) · [Open VSX](https://open-vsx.org/extension/agentguard/agentproof-gate) · [Agensi](https://www.agensi.io/creators/phr-hub-tools) | **Free Community Edition** (MIT) |
+| **8** | **[VaultLens](#8-vaultlens--hyperliquid-vault-risk--drawdown-screener-9k)** | Filters out closed, micro-TVL & fake-APR blow-up Hyperliquid vaults (9K+ scanned) | [Apify Store](https://apify.com/wrought_evidence/vaultlens-hyperliquid-vault-screener) · Apify MCP | **`$0.03/vault-scan`** (Pay-Per-Event) |
+| **9** | **[BountyScout](#9-bountyscout--verified-oss--web3-bounties-no-bots-or-spam)** | Strips spam repos, CI bots, pre-assigned & trap bounties from GitHub + Superteam | [Apify Store](https://apify.com/wrought_evidence/bountyscout-paid-oss-web3-bounties) · Apify MCP | **`$0.02/verified-bounty`** (Pay-Per-Event) |
+| **10** | **[SolPayGuard](#10-solpayguard--solana-pay-anti-spoof-usdc--sol-verifier)** | Catches fake USDC mints, 1-lamport drift, rollbacks & replay attacks (12 states) | [Apify Store](https://apify.com/wrought_evidence/solpayguard-solana-pay-verifier) · **[Payhip Kit (Framer+Notion)](https://payhip.com/b/BkvNd)** | **`$0.02/tx-verified`** · **`$19`** Framer + Notion Kit |
+| **11** | **[FrameAudit & BeatCut](#11-frameaudit--beatcut--ai-video-black-frame-qa--audio-beat-sync)** | Catches AI video black/frozen frames, clipping & computes beat-sync cut markers | [Apify Store](https://apify.com/wrought_evidence/frameaudit-video-qa-beat-sync) · Apify MCP | **`$0.05/video-audited`** (Pay-Per-Event) |
+| **12** | **[SafeHook](#12-safehook--webhook-hmac-replay--ssrf-security-probe)** | Deterministic 6-check webhook security auditor (HMAC, replay, NaN JSON, DNS-pinned SSRF) | **[Payhip SDK](https://payhip.com/b/UcwPZ)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) | **`$15`** Commercial SDK · **`$9`** Skill · `$0.02/probe` |
 
 ---
 
@@ -53,11 +56,35 @@ A curated suite of **10 fast, deterministic, read-only & local-first developer t
 - **One Cutout, Three Channels**: Edge-halo decontamination + dust-speck removal, content-aware recentering (square or vertical), lower-convex-envelope physical ground shadow, and 3x SSAA frosted-glass/metallic 3D promo badges.
 - **Production-Hardened**: Verified `277 MiB` peak RSS on `4000x4000` images (`0.33s`), batch folder CLI (`--input-dir`), hardened HTTP JSON API, 18 adversarial unit tests, and offline HTML docs. Pairs directly with **PureWhiteQA**.
 
-> **Buy Full Commercial Source Kit (`$19`)**: [Payhip Instant Download](https://payhip.com/b/1SXuU)
+> **Buy Full Commercial Source Kit (`$19`)**: [Payhip Instant Download](https://payhip.com/b/1SXuU) · [Agensi Skill (`$12`)](https://www.agensi.io/creators/phr-hub-tools)
 
 ---
 
-## 3. PureWhiteQA — Amazon Pure White `#FFFFFF` Image Checker & Fixer
+## 3. UnitEcon & AdBleed Guard — Post-Return ROAS & PPC Circuit Breaker
+
+![UnitEcon & AdBleed Guard Preview](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/unitecon_preview.png)
+
+**See the break-even ROAS you actually need after returns — not the spreadsheet fantasy.** Amortizes outbound shipping, return shipping, damaged COGS, restocking labor, packaging, and unrefunded referral fees across kept units via `r / (1 - r)` under explicit stated assumptions (`USD`, `EUR`, `GBP`, `CAD`, `AUD`), audits Amazon Ads, Google Ads (`Conv. value` + report title preambles), Shopify, Meta, and TikTok search-term CSVs (including EU trailing `€`/`EUR`, comma decimals, semicolon/tab CSVs, UTF-16) without confusing `Avg CPC` for `Spend`, exports OWASP formula-safe Negative Keyword CSVs, and checks listing title duplicates.
+
+- **100% Zero-Dep Python Stdlib + Non-Root Dockerfile**: Includes CLI, self-hosted HTTP JSON API (Direct Key / RapidAPI / fail-closed x402), 17 adversarial unit tests, and offline HTML buyer docs.
+
+> **Buy Full Commercial Source Kit (`$19`)**: [Payhip Instant Download](https://payhip.com/b/72rfi) · [Agensi Skill (`$12`)](https://www.agensi.io/creators/phr-hub-tools)
+
+---
+
+## 4. CouncilAudit — PR Excerpt Slicer & Freeze-Green Regression Lock
+
+![CouncilAudit Preview](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/councilaudit_preview.png)
+
+**Stop paying 120K-token repo reviews to catch 20 changed lines.** Verifies nested and root-level `file:line` citations (`app.py:240`, `Dockerfile:4`, `Makefile:12`) pre-LLM, slices exact line-numbered excerpts wrapped in `<<<UNTRUSTED_CODE_EXCERPT>>>` anti-prompt-injection fences from unified git diffs (`~904`-token demo payload), runs isolated blind multi-reviewer audits in local SQLite WAL, and enforces a deterministic **Freeze-Green lock** so Round 2 edits cannot quietly regress passing Round 1 checks.
+
+- **100% Python Stdlib + SQLite WAL + Non-Root Dockerfile**: Includes CLI, BYOK payload compiler (OpenAI / Anthropic / Gemini / allowlisted read-only CLI), Markdown verdict parser, stateless HTTP JSON API, 19 adversarial unit tests, and offline HTML docs.
+
+> **Buy Full Commercial Source Kit (`$19`)**: [Payhip Instant Download](https://payhip.com/b/UhjEl) · [Agensi Skill (`$15`)](https://www.agensi.io/creators/phr-hub-tools)
+
+---
+
+## 5. PureWhiteQA — Amazon Pure White `#FFFFFF` Image Checker & Fixer
 
 ![PureWhiteQA Live Demo](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/purewhiteqa_demo.gif)
 
@@ -69,7 +96,7 @@ Executes **5 deterministic pixel-level checks in ~35ms per image** (`#FFFFFF` bo
 
 ---
 
-## 4. AgentGuard & ShadowSave — AI Undo & Loop Guard
+## 6. AgentGuard & ShadowSave — AI Undo & Loop Guard
 
 ![AgentGuard & ShadowSave Demo](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/agentguard_demo.gif)
 
@@ -81,17 +108,17 @@ Roll back broken AI multi-file edits in **1 click without touching `.git`** (iso
 
 ---
 
-## 5. AgentProof Gate — Test-Verify Stop Hook (Community Edition)
+## 7. AgentProof Gate — Test-Verify Stop Hook (Community Edition)
 
 ![AgentProof Gate Demo](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/agentproof_demo.gif)
 
 Stops Claude Code, Cursor, and autonomous coding agents from saying *"Fixed! All tests pass!"* when zero tests actually ran—plus 2-Strike Freeze Lock on repeated failing edits and Markdown Reference Linter.
 
-> **Install Free (MIT)**: [Open VSX Registry](https://open-vsx.org/extension/agentguard/agentproof-gate) · Official VS Code Marketplace (`phr-hubtools`)
+> **Install Free (MIT)**: [Official VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=phr-hubtools.agentproof-gate) · [Open VSX Registry](https://open-vsx.org/extension/agentguard/agentproof-gate) · [Agensi Skill (Free)](https://www.agensi.io/creators/phr-hub-tools)
 
 ---
 
-## 6. VaultLens — Hyperliquid Vault Risk & Drawdown Screener (9K+)
+## 8. VaultLens — Hyperliquid Vault Risk & Drawdown Screener (9K+)
 
 ![VaultLens Live Demo](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/vaultlens_demo.gif)
 
@@ -101,7 +128,7 @@ Scans 9,000+ Hyperliquid vaults from the official read-only public feed in ~2–
 
 ---
 
-## 7. BountyScout — Verified OSS & Web3 Bounties (No Bots or Spam)
+## 9. BountyScout — Verified OSS & Web3 Bounties (No Bots or Spam)
 
 ![BountyScout Live Demo](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/bountyscout_demo.gif)
 
@@ -111,7 +138,7 @@ Queries live **GitHub (Algora / USDC)** and **Superteam Global** bounty feeds, s
 
 ---
 
-## 8. SolPayGuard — Solana Pay Anti-Spoof USDC & SOL Verifier
+## 10. SolPayGuard — Solana Pay Anti-Spoof USDC & SOL Verifier
 
 ![SolPayGuard Live Demo](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/solpayguard_demo.gif)
 
@@ -122,7 +149,7 @@ Validates Solana Pay (`SOL`, official `USDC`, `SPL` / `Token-2022`) transactions
 
 ---
 
-## 9. FrameAudit & BeatCut — AI Video Black-Frame QA & Audio Beat Sync
+## 11. FrameAudit & BeatCut — AI Video Black-Frame QA & Audio Beat Sync
 
 ![FrameAudit & BeatCut Demo](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/frameaudit_demo.gif)
 
@@ -132,7 +159,7 @@ Deterministic **FFmpeg / FFprobe** QA engine for AI-generated videos (Runway, Kl
 
 ---
 
-## 10. SafeHook — Webhook HMAC, Replay & SSRF Security Probe
+## 12. SafeHook — Webhook HMAC, Replay & SSRF Security Probe
 
 ![SafeHook Demo](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/safehook_demo.gif)
 
