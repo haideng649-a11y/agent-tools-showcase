@@ -38,8 +38,17 @@
   "hosted_mcp": {
     "provider": "Apify Hosted MCP",
     "transport": "streamable-http",
-    "url": "https://mcp.apify.com/?tools=actors,wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync",
+    "url": "https://mcp.apify.com/?tools=wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync",
     "billing_model": "pay-per-event"
+  },
+  "local_stdio_mcp": {
+    "name": "phr-hub-mcp",
+    "version": "1.0.0",
+    "transport": "stdio",
+    "repo": "https://github.com/haideng649-a11y/phr-hub-mcp",
+    "command": "npx -y github:haideng649-a11y/phr-hub-mcp",
+    "profiles": ["all", "dev", "ecommerce", "crypto"],
+    "billing_model": "free-local-preflight-plus-byok-apify-pay-per-event"
   },
   "storefronts": {
     "whop_all_access_and_kits": "https://whop.com/featherlight-flow/products/",
@@ -65,7 +74,7 @@
         "payhip_kit": "https://payhip.com/b/uq8zX",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
       },
-      "pricing": { "commercial_kit_usd": 29, "agensi_skill_usd": 19, "api_per_audit_usd": 0.15 }
+      "pricing": { "commercial_kit_usd": 29, "agensi_skill_usd": 19, "api_per_audit_usd": 0.05 }
     },
     {
       "id": "studiofx",

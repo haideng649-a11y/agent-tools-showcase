@@ -14,7 +14,7 @@ A curated suite of **12 fast, deterministic, read-only & local-first developer t
 - **Token-saving deterministic engines** — Run exact Python/TypeScript/FFmpeg/Canvas verification in milliseconds instead of burning 50K–120K LLM tokens on fragile guesses.
 - **Machine-readable AI discovery built in** — Direct [`llms.txt`](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/llms.txt) and [`agents.json`](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/agents.json) manifests so any AI coding agent or multi-agent router discovers exact trigger intents and connection endpoints immediately.
 - **Zero custody, zero sensitive data collection** — Read-only public feeds or 100% local execution.
-- **Pay-per-use first, flexible commercial buyout & subscription options** — Pay per real scan/verification on Apify Store & Hosted MCP (zero charge on errors), install `SKILL.md` agent packages on **[Agensi (`PHR-HUB Tools`)](https://www.agensi.io/creators/phr-hub-tools)**, subscribe to **all 8 commercial kits for `$9/mo` (or buy individually)** on **[Whop (`PHR-HUB Tools`)](https://whop.com/featherlight-flow/products/)**, or buy individual kits on **[Payhip Store](https://payhip.com/PHRHUBTools)** (PayPal & Credit/Debit Cards).
+- **Pay-per-use first, flexible commercial buyout & subscription options** — Pay per real scan/verification on Apify Store & Hosted MCP (zero charge on errors), run our free zero-dependency **`phr-hub-mcp`** stdio MCP bridge (`npx -y github:haideng649-a11y/phr-hub-mcp`), install `SKILL.md` agent packages on **[Agensi (`PHR-HUB Tools`)](https://www.agensi.io/creators/phr-hub-tools)**, subscribe to **all 8 downloadable self-hosted source kits + continuous updates for `$9/mo` (not a hosted API key) or buy individually** on **[Whop (`PHR-HUB Tools`)](https://whop.com/featherlight-flow/products/)**, or buy individual kits on **[Payhip Store](https://payhip.com/PHRHUBTools)** (PayPal & Credit/Debit Cards).
 - **Actively maintained** — Continuously updated for upstream API/SDK changes. Questions, bug reports, or custom requests: **haideng649@gmail.com**.
 
 ---
@@ -23,7 +23,7 @@ A curated suite of **12 fast, deterministic, read-only & local-first developer t
 
 | # | Tool | What It Solves | Live Channels | Pricing |
 | :-: | :--- | :--- | :--- | :--- |
-| **1** | **[BenchGuard](#1-benchguard--ai-eval-anti-cheat-leak--mutation-auditor)** | *"Your eval is leaking."* Catches SWE-bench/Docker `COPY tests/`, `USER root`, `assert True` & `nop>0` cheats | **[Payhip Kit](https://payhip.com/b/uq8zX)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$29`** Kit · **`$19`** Skill · `$0.15/audit` API |
+| **1** | **[BenchGuard](#1-benchguard--ai-eval-anti-cheat-leak--mutation-auditor)** | *"Your eval is leaking."* Catches SWE-bench/Docker `COPY tests/`, `USER root`, `assert True` & `nop>0` cheats | **[Payhip Kit](https://payhip.com/b/uq8zX)** · [Whop](https://whop.com/featherlight-flow/products/) · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$29`** Kit · **`$19`** Skill · `$0.05/audit` API |
 | **2** | **[StudioFX Cutout & Shadow](#2-studiofx-cutout--shadow--product-shadow-halo-fix--3d-badges)** | *"rembg cut it out. StudioFX makes it sellable."* Pure-CPU halo removal, physical ground shadows & 3D badges | **[Payhip Kit](https://payhip.com/b/1SXuU)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$19`** Kit · **`$12`** Skill · `$0.02/img` API |
 | **3** | **[UnitEcon & AdBleed Guard](#3-unitecon--adbleed-guard--post-return-roas--ppc-circuit-breaker)** | *"See the break-even ROAS you actually need after returns."* `r/(1-r)` margin math + Amazon/Google/EU PPC auditor | **[Payhip Kit](https://payhip.com/b/72rfi)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$19`** Kit · **`$12`** Skill · `$0.02/audit` API |
 | **4** | **[CouncilAudit](#4-councilaudit--pr-excerpt-slicer--freeze-green-regression-lock)** | *"Catch AI-invented `file:line` citations before paying a reviewer."* Anti-injection slicer + SQLite Freeze-Green lock | **[Payhip Kit](https://payhip.com/b/UhjEl)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$19`** Kit · **`$15`** Skill · `$0.05/audit` API |
@@ -175,14 +175,30 @@ Deterministic **6-check webhook security auditor** (raw-byte HMAC-SHA256, tamper
 
 ## Universal AI Agent & Workflow Integration (MCP · Skills · HTTP · CLI)
 
-### 1. Hosted MCP (Claude Code/Desktop, Cursor, Windsurf, VS Code Copilot, Cline, Roo Code, Goose, Zed, Antigravity)
+### 1. Local Stdio MCP (`phr-hub-mcp@1.0.0`) & Apify Hosted MCP (Claude Code/Desktop, Cursor, Windsurf, VS Code Copilot, Cline, Roo Code, Goose, Zed, Antigravity)
+
+**Option A — Zero-Dependency Stdio MCP Bridge ([`haideng649-a11y/phr-hub-mcp`](https://github.com/haideng649-a11y/phr-hub-mcp)):**
+
+```json
+{
+  "mcpServers": {
+    "phr-hub-mcp": {
+      "command": "npx",
+      "args": ["-y", "github:haideng649-a11y/phr-hub-mcp", "--profile", "dev"]
+    }
+  }
+}
+```
+*(Swap `--profile dev` for `ecommerce`, `crypto`, or `all`, and set `APIFY_TOKEN` + `PHRHUB_SESSION_MAX_USD` to enable pay-per-event cloud Actors with a hard session spend cap.)*
+
+**Option B — Direct Apify Hosted Streamable HTTP MCP (5 Explicit Actors Only):**
 
 ```json
 {
   "mcpServers": {
     "phr-hub-agent-tools": {
       "type": "http",
-      "url": "https://mcp.apify.com/?tools=actors,wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync"
+      "url": "https://mcp.apify.com/?tools=wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync"
     }
   }
 }
@@ -201,5 +217,5 @@ Deterministic **6-check webhook security auditor** (raw-byte HMAC-SHA256, tamper
 ## Privacy, Continuous Updates & Direct Support
 
 - **Privacy Policy**: Read our full zero-custody, local-first commitment in [`PRIVACY.md`](https://github.com/haideng649-a11y/agent-tools-showcase/blob/main/PRIVACY.md).
-- **Storefront**: Buy individual commercial source kits at **[payhip.com/PHRHUBTools](https://payhip.com/PHRHUBTools)** or unlock **all 8 kits for `$9/mo` (or buy individually)** at **[whop.com/featherlight-flow/products](https://whop.com/featherlight-flow/products/)**.
+- **Storefront**: Buy individual commercial source kits at **[payhip.com/PHRHUBTools](https://payhip.com/PHRHUBTools)** or unlock **all 8 downloadable self-hosted source kits + continuous updates for `$9/mo` (not a hosted API key), or buy individually**, at **[whop.com/featherlight-flow/products](https://whop.com/featherlight-flow/products/)**.
 - **Continuous Updates & Support**: Every tool, plugin, and Actor in this suite is actively maintained and continuously optimized. Questions, bugs, or custom integration requests: **haideng649@gmail.com** (typical reply within 24 hours).

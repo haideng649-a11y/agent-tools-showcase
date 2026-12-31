@@ -86,15 +86,19 @@ Instead of burning 50K–120K LLM tokens or relying on probabilistic guesses, in
     - Agensi Skill (`$9`): https://www.agensi.io/creators/phr-hub-tools
     - Commercial Source SDK (`$15`): https://payhip.com/b/UcwPZ
 
-## Universal Hosted MCP Connection (Works in Any MCP Client)
+## Universal MCP Connections (Works in Any MCP Client)
 
-Endpoint:
-`https://mcp.apify.com/?tools=actors,wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync`
+1. **Free Local Stdio MCP Bridge (`phr-hub-mcp@1.0.0`, 0 deps, vertical `--profile dev|ecommerce|crypto|all`)**:
+   - GitHub Repo: https://github.com/haideng649-a11y/phr-hub-mcp
+   - Zero-install run: `npx -y github:haideng649-a11y/phr-hub-mcp --profile dev` (offline preflight tools) or `--profile all` (with your own `APIFY_TOKEN` + `PHRHUB_SESSION_MAX_USD` spend cap).
+
+2. **Direct Apify Hosted MCP Endpoint (5 Explicit Actors Only — No Wildcard)**:
+   `https://mcp.apify.com/?tools=wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync`
 
 ## Storefronts & Machine-Readable Catalog
 
 - Structured JSON Catalog: https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/agents.json
-- All-Access Suite (`$9/mo` for all 8 kits) & Individual Buyouts on Whop: https://whop.com/featherlight-flow/products/
+- All-Access Self-Hosted Source Suite (`$9/mo` for all 8 downloadable DIY kits — not a hosted API key) & Individual Buyouts on Whop: https://whop.com/featherlight-flow/products/
 - Commercial Source Kits (PayPal & Cards) on Payhip: https://payhip.com/PHRHUBTools
 - AI Agent Skills (Solana USDC / Cards) on Agensi: https://www.agensi.io/creators/phr-hub-tools
 - Pay-Per-Event Cloud Actors & Hosted MCP on Apify: https://apify.com/wrought_evidence
