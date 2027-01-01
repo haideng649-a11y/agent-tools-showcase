@@ -35,6 +35,19 @@
     "Coinbase AgentKit",
     "ElizaOS"
   ],
+  "mcpize_hosted_x402_mcp": {
+    "provider": "MCPize Hosted Streamable HTTP MCP",
+    "marketplace_url": "https://mcpize.com/mcp/phrhub-devsec-eval-mcp",
+    "endpoint_url": "https://phrhub-devsec-eval-mcp.mcpize.run/mcp",
+    "transport": "streamable-http",
+    "billing_model": "x402-base-mainnet-usdc-pay-per-call",
+    "tools": {
+      "benchguard_audit_eval": 0.05,
+      "councilaudit_slice_and_verify": 0.03,
+      "councilaudit_freeze_consensus": 0.02,
+      "safehook_audit_webhook_spec": 0.02
+    }
+  },
   "hosted_mcp": {
     "provider": "Apify Hosted MCP",
     "transport": "streamable-http",
@@ -51,6 +64,7 @@
     "billing_model": "free-local-preflight-plus-byok-apify-pay-per-event"
   },
   "storefronts": {
+    "mcpize_x402_mcp": "https://mcpize.com/mcp/phrhub-devsec-eval-mcp",
     "whop_all_access_and_kits": "https://whop.com/featherlight-flow/products/",
     "payhip": "https://payhip.com/PHRHUBTools",
     "agensi": "https://www.agensi.io/creators/phr-hub-tools",
@@ -71,6 +85,7 @@
       ],
       "protocols": ["CLI", "HTTP JSON API", "x402", "SKILL.md"],
       "channels": {
+        "mcpize_x402_mcp": "https://mcpize.com/mcp/phrhub-devsec-eval-mcp",
         "payhip_kit": "https://payhip.com/b/uq8zX",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
       },
@@ -120,6 +135,7 @@
       ],
       "protocols": ["CLI", "HTTP JSON API", "x402", "SKILL.md", "SQLite WAL", "Docker"],
       "channels": {
+        "mcpize_x402_mcp": "https://mcpize.com/mcp/phrhub-devsec-eval-mcp",
         "payhip_kit": "https://payhip.com/b/UhjEl",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
       },
@@ -243,6 +259,7 @@
       ],
       "protocols": ["CLI", "HTTP JSON API", "Python SDK", "SKILL.md"],
       "channels": {
+        "mcpize_x402_mcp": "https://mcpize.com/mcp/phrhub-devsec-eval-mcp",
         "payhip_kit": "https://payhip.com/b/UcwPZ",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
       },

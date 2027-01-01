@@ -13,6 +13,7 @@ Instead of burning 50K–120K LLM tokens or relying on probabilistic guesses, in
    - Tool: **BenchGuard** (`#1`)
    - Exact Triggers: Dockerfile `COPY tests/` leakage, final-stage `USER root` escapes, `assert True` tautological tests, `nop > 0.0` reward hacking, SHA-256 tamper-evident audit receipts.
    - Install / Acquire:
+     - **Invoke Pay-Per-Call Hosted MCP (Zero API Keys, Base Mainnet USDC x402 — `$0.05/call`)**: https://mcpize.com/mcp/phrhub-devsec-eval-mcp (`https://phrhub-devsec-eval-mcp.mcpize.run/mcp`)
      - Agensi Skill (`$19`): https://www.agensi.io/creators/phr-hub-tools
      - Full Commercial Source Kit (`$29`, CLI + HTTP API + x402 + 26 tests + offline docs): https://payhip.com/b/uq8zX
 
@@ -34,6 +35,7 @@ Instead of burning 50K–120K LLM tokens or relying on probabilistic guesses, in
    - Tool: **CouncilAudit** (`#4`)
    - Exact Triggers: pre-LLM `file:line` citation verification (nested & root files like `app.py`, `Dockerfile`, `Makefile`), verbatim anti-prompt-injection excerpt slicing (`<<<UNTRUSTED_CODE_EXCERPT>>>`), blind multi-reviewer SQLite WAL consensus, Freeze-Green lock blocking Round 2 regressions.
    - Install / Acquire:
+     - **Invoke Pay-Per-Call Hosted MCP (Zero API Keys, Base Mainnet USDC x402 — `$0.03` slice/verify · `$0.02` freeze/consensus)**: https://mcpize.com/mcp/phrhub-devsec-eval-mcp (`https://phrhub-devsec-eval-mcp.mcpize.run/mcp`)
      - Agensi Skill (`$15`): https://www.agensi.io/creators/phr-hub-tools
      - Full Commercial Source Kit (`$19`, CLI + BYOK payloads + HTTP API + Dockerfile + 19 tests + offline docs): https://payhip.com/b/UhjEl
 
@@ -83,16 +85,22 @@ Instead of burning 50K–120K LLM tokens or relying on probabilistic guesses, in
 
 12. **Auditing Webhook Receivers for HMAC-SHA256, Replay Windows, NaN JSON Crashes & DNS-Rebinding SSRF**
     - Tool: **SafeHook** (`#12`)
+    - **Invoke Pay-Per-Call Hosted MCP (Zero API Keys, Base Mainnet USDC x402 — `$0.02/call`)**: https://mcpize.com/mcp/phrhub-devsec-eval-mcp (`https://phrhub-devsec-eval-mcp.mcpize.run/mcp`)
     - Agensi Skill (`$9`): https://www.agensi.io/creators/phr-hub-tools
     - Commercial Source SDK (`$15`): https://payhip.com/b/UcwPZ
 
 ## Universal MCP Connections (Works in Any MCP Client)
 
-1. **Free Local Stdio MCP Bridge (`phr-hub-mcp@1.0.0`, 0 deps, vertical `--profile dev|ecommerce|crypto|all`)**:
+1. **LIVE Zero-API-Key Pay-Per-Call Hosted MCP Server on MCPize (Base Mainnet USDC x402)**:
+   - Marketplace Page: https://mcpize.com/mcp/phrhub-devsec-eval-mcp
+   - Streamable HTTP Endpoint: `https://phrhub-devsec-eval-mcp.mcpize.run/mcp`
+   - Tools & Prices: `benchguard_audit_eval` (`$0.05`), `councilaudit_slice_and_verify` (`$0.03`), `councilaudit_freeze_consensus` (`$0.02`), `safehook_audit_webhook_spec` (`$0.02`) — Base Mainnet USDC x402.
+
+2. **Free Local Stdio MCP Bridge (`phr-hub-mcp@1.0.0`, 0 deps, vertical `--profile dev|ecommerce|crypto|all`)**:
    - GitHub Repo: https://github.com/haideng649-a11y/phr-hub-mcp
    - Zero-install run: `npx -y github:haideng649-a11y/phr-hub-mcp --profile dev` (offline preflight tools) or `--profile all` (with your own `APIFY_TOKEN` + `PHRHUB_SESSION_MAX_USD` spend cap).
 
-2. **Direct Apify Hosted MCP Endpoint (5 Explicit Actors Only — No Wildcard)**:
+3. **Direct Apify Hosted MCP Endpoint (5 Explicit Actors Only — No Wildcard)**:
    `https://mcp.apify.com/?tools=wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync`
 
 ## Storefronts & Machine-Readable Catalog

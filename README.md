@@ -1,5 +1,6 @@
 # Agent Tools Showcase — Deterministic Utilities for AI Agents, Traders & E-Commerce
 
+[![MCPize Live x402](https://img.shields.io/badge/MCPize-Live%20Base%20USDC%20x402-7c3aed)](https://mcpize.com/mcp/phrhub-devsec-eval-mcp)
 [![MCP Ready](https://img.shields.io/badge/MCP-Apify%20Hosted%20%7C%20Universal-0ea5e9)](https://mcp.apify.com)
 [![llms.txt](https://img.shields.io/badge/AI%20Discovery-llms.txt%20%7C%20agents.json-8b5cf6)](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/llms.txt)
 [![Payhip Store](https://img.shields.io/badge/Buy%20Source%20Kits-Payhip%20Store-10b981)](https://payhip.com/PHRHUBTools)
@@ -23,10 +24,10 @@ A curated suite of **12 fast, deterministic, read-only & local-first developer t
 
 | # | Tool | What It Solves | Live Channels | Pricing |
 | :-: | :--- | :--- | :--- | :--- |
-| **1** | **[BenchGuard](#1-benchguard--ai-eval-anti-cheat-leak--mutation-auditor)** | *"Your eval is leaking."* Catches SWE-bench/Docker `COPY tests/`, `USER root`, `assert True` & `nop>0` cheats | **[Payhip Kit](https://payhip.com/b/uq8zX)** · [Whop](https://whop.com/featherlight-flow/products/) · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$29`** Kit · **`$19`** Skill · `$0.05/audit` API |
+| **1** | **[BenchGuard](#1-benchguard--ai-eval-anti-cheat-leak--mutation-auditor)** | *"Your eval is leaking."* Catches SWE-bench/Docker `COPY tests/`, `USER root`, `assert True` & `nop>0` cheats | **[MCPize x402 LIVE](https://mcpize.com/mcp/phrhub-devsec-eval-mcp)** · **[Payhip Kit](https://payhip.com/b/uq8zX)** · [Whop](https://whop.com/featherlight-flow/products/) · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) | **`$0.05/call` x402** · **`$29`** Kit · **`$19`** Skill |
 | **2** | **[StudioFX Cutout & Shadow](#2-studiofx-cutout--shadow--product-shadow-halo-fix--3d-badges)** | *"rembg cut it out. StudioFX makes it sellable."* Pure-CPU halo removal, physical ground shadows & 3D badges | **[Payhip Kit](https://payhip.com/b/1SXuU)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$19`** Kit · **`$12`** Skill · `$0.02/img` API |
 | **3** | **[UnitEcon & AdBleed Guard](#3-unitecon--adbleed-guard--post-return-roas--ppc-circuit-breaker)** | *"See the break-even ROAS you actually need after returns."* `r/(1-r)` margin math + Amazon/Google/EU PPC auditor | **[Payhip Kit](https://payhip.com/b/72rfi)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$19`** Kit · **`$12`** Skill · `$0.02/audit` API |
-| **4** | **[CouncilAudit](#4-councilaudit--pr-excerpt-slicer--freeze-green-regression-lock)** | *"Catch AI-invented `file:line` citations before paying a reviewer."* Anti-injection slicer + SQLite Freeze-Green lock | **[Payhip Kit](https://payhip.com/b/UhjEl)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$19`** Kit · **`$15`** Skill · `$0.05/audit` API |
+| **4** | **[CouncilAudit](#4-councilaudit--pr-excerpt-slicer--freeze-green-regression-lock)** | *"Catch AI-invented `file:line` citations before paying a reviewer."* Anti-injection slicer + SQLite Freeze-Green lock | **[MCPize x402 LIVE](https://mcpize.com/mcp/phrhub-devsec-eval-mcp)** · **[Payhip Kit](https://payhip.com/b/UhjEl)** · [Whop](https://whop.com/featherlight-flow/products/) · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) | **`$0.03/$0.02` x402** · **`$19`** Kit · **`$15`** Skill |
 | **5** | **[PureWhiteQA](#5-purewhiteqa--amazon-pure-white-ffffff-image-checker--fixer)** | Zero-LLM `#FFFFFF` compliance audit, halo/shadow-cliff QA & lossless edge-connected auto-fix | [Apify Store](https://apify.com/wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor) · **[Payhip Kit](https://payhip.com/b/VN3R5)** · [Agensi](https://www.agensi.io/creators/phr-hub-tools) · [Pro Ext](https://checkout.freemius.com/app/52082/plan/92508/licenses/1/) | **`$0.008/$0.02`** · **`$19`** Kit · **`$9`** Skill · **`$6.99/mo`** Pro |
 | **6** | **[AgentGuard & ShadowSave](#6-agentguard--shadowsave--ai-undo--loop-guard)** | 1-click AI multi-file undo without touching `.git` + kills infinite retry loops | [VS Code](https://marketplace.visualstudio.com/items?itemName=phr-hubtools.agentguard-shadowsave) · [Open VSX](https://open-vsx.org/extension/agentguard/agentguard-shadowsave) · [Pro](https://checkout.freemius.com/app/52078/plan/92506/licenses/1/) · **[Payhip Kit](https://payhip.com/b/lLRgx)** · [Agensi](https://www.agensi.io/creators/phr-hub-tools) | **Free Core** · **`$2.99/mo` / `$8.99`** Pro · **`$19`** Kit · **`$9`** Skill |
 | **7** | **[AgentProof Gate](#7-agentproof-gate--test-verify-stop-hook)** | Stops Claude Code & Cursor from claiming "All tests pass!" when zero tests ran | [VS Code](https://marketplace.visualstudio.com/items?itemName=phr-hubtools.agentproof-gate) · [Open VSX](https://open-vsx.org/extension/agentguard/agentproof-gate) · [Agensi](https://www.agensi.io/creators/phr-hub-tools) | **Free Community Edition** (MIT) |
@@ -34,7 +35,7 @@ A curated suite of **12 fast, deterministic, read-only & local-first developer t
 | **9** | **[BountyScout](#9-bountyscout--verified-oss--web3-bounties-no-bots-or-spam)** | Strips spam repos, CI bots, pre-assigned & trap bounties from GitHub + Superteam | [Apify Store](https://apify.com/wrought_evidence/bountyscout-paid-oss-web3-bounties) · Apify MCP | **`$0.02/verified-bounty`** (Pay-Per-Event) |
 | **10** | **[SolPayGuard](#10-solpayguard--solana-pay-anti-spoof-usdc--sol-verifier)** | Catches fake USDC mints, 1-lamport drift, rollbacks & replay attacks (12 states) | [Apify Store](https://apify.com/wrought_evidence/solpayguard-solana-pay-verifier) · **[Payhip Kit (Framer+Notion)](https://payhip.com/b/BkvNd)** | **`$0.02/tx-verified`** · **`$19`** Framer + Notion Kit |
 | **11** | **[FrameAudit & BeatCut](#11-frameaudit--beatcut--ai-video-black-frame-qa--audio-beat-sync)** | Catches AI video black/frozen frames, clipping & computes beat-sync cut markers | [Apify Store](https://apify.com/wrought_evidence/frameaudit-video-qa-beat-sync) · Apify MCP | **`$0.05/video-audited`** (Pay-Per-Event) |
-| **12** | **[SafeHook](#12-safehook--webhook-hmac-replay--ssrf-security-probe)** | Deterministic 6-check webhook security auditor (HMAC, replay, NaN JSON, DNS-pinned SSRF) | **[Payhip SDK](https://payhip.com/b/UcwPZ)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) | **`$15`** Commercial SDK · **`$9`** Skill · `$0.02/probe` |
+| **12** | **[SafeHook](#12-safehook--webhook-hmac-replay--ssrf-security-probe)** | Deterministic 6-check webhook security auditor (HMAC, replay, NaN JSON, DNS-pinned SSRF) | **[MCPize x402 LIVE](https://mcpize.com/mcp/phrhub-devsec-eval-mcp)** · **[Payhip SDK](https://payhip.com/b/UcwPZ)** · [Whop](https://whop.com/featherlight-flow/products/) · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) | **`$0.02/call` x402** · **`$15`** SDK · **`$9`** Skill |
 
 ---
 
@@ -175,9 +176,25 @@ Deterministic **6-check webhook security auditor** (raw-byte HMAC-SHA256, tamper
 
 ## Universal AI Agent & Workflow Integration (MCP · Skills · HTTP · CLI)
 
-### 1. Local Stdio MCP (`phr-hub-mcp@1.0.0`) & Apify Hosted MCP (Claude Code/Desktop, Cursor, Windsurf, VS Code Copilot, Cline, Roo Code, Goose, Zed, Antigravity)
+### 1. Live Hosted MCP Servers (MCPize Base USDC x402 + Local `phr-hub-mcp` + Apify Hosted MCP)
 
-**Option A — Zero-Dependency Stdio MCP Bridge ([`haideng649-a11y/phr-hub-mcp`](https://github.com/haideng649-a11y/phr-hub-mcp)):**
+**Option A — Zero-API-Key Pay-Per-Call Streamable HTTP MCP on MCPize (Base Mainnet USDC x402 — [Marketplace Page](https://mcpize.com/mcp/phrhub-devsec-eval-mcp)):**
+
+Connect any MCP client (`Claude`, `Cursor`, `Windsurf`, `Codex`, `VS Code`, `Cline`, `n8n`, `AgentKit`) to all 4 deterministic DevSecOps & AI Eval tools (`benchguard_audit_eval` `$0.05`, `councilaudit_slice_and_verify` `$0.03`, `councilaudit_freeze_consensus` `$0.02`, `safehook_audit_webhook_spec` `$0.02`) with zero buyer API keys:
+
+```json
+{
+  "mcpServers": {
+    "phrhub-devsec-eval": {
+      "type": "http",
+      "url": "https://phrhub-devsec-eval-mcp.mcpize.run/mcp"
+    }
+  }
+}
+```
+*(Or via MCPize CLI: `mcpize install phrhub-devsec-eval-mcp`.)*
+
+**Option B — Zero-Dependency Stdio MCP Bridge ([`haideng649-a11y/phr-hub-mcp`](https://github.com/haideng649-a11y/phr-hub-mcp)):**
 
 ```json
 {
@@ -191,7 +208,7 @@ Deterministic **6-check webhook security auditor** (raw-byte HMAC-SHA256, tamper
 ```
 *(Swap `--profile dev` for `ecommerce`, `crypto`, or `all`, and set `APIFY_TOKEN` + `PHRHUB_SESSION_MAX_USD` to enable pay-per-event cloud Actors with a hard session spend cap.)*
 
-**Option B — Direct Apify Hosted Streamable HTTP MCP (5 Explicit Actors Only):**
+**Option C — Direct Apify Hosted Streamable HTTP MCP (5 Explicit Actors Only):**
 
 ```json
 {
