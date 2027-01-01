@@ -21,6 +21,7 @@ Instead of burning 50K–120K LLM tokens or relying on probabilistic guesses, in
    - Tool: **StudioFX Cutout & Shadow** (`#2`)
    - Exact Triggers: remove cutout edge halos, add physical grounded studio shadows on `#FFFFFF`, generate 3x SSAA frosted-glass/metallic promo badges, pure-CPU batch image rendering (`277 MiB` RSS at `4000x4000`).
    - Install / Acquire:
+     - **Invoke Pay-Per-Call x402 HTTP API (Base Mainnet USDC — `$0.02/img`)**: `POST https://phrhub-x402-gateway.onrender.com/v1/studiofx/process` (OpenAPI: `https://phrhub-x402-gateway.onrender.com/openapi.json`)
      - Agensi Skill (`$12`): https://www.agensi.io/creators/phr-hub-tools
      - Full Commercial Source Kit (`$19`, CLI + HTTP API + x402 + 18 tests + offline docs): https://payhip.com/b/1SXuU
 
@@ -28,6 +29,7 @@ Instead of burning 50K–120K LLM tokens or relying on probabilistic guesses, in
    - Tool: **UnitEcon & AdBleed Guard** (`#3`)
    - Exact Triggers: post-return break-even ROAS via `r/(1-r)`, Google Ads `Conv. value` & EU `€`/comma-decimal/semicolon/UTF-16 search-term CSV audits without confusing `Avg CPC` with `Spend`, OWASP formula-safe Negative Keyword CSV export, marketplace listing title deduplication.
    - Install / Acquire:
+     - **Invoke Pay-Per-Call x402 HTTP API (Base Mainnet USDC — `$0.02/audit`)**: `POST https://phrhub-x402-gateway.onrender.com/v1/unitecon/audit` (OpenAPI: `https://phrhub-x402-gateway.onrender.com/openapi.json`)
      - Agensi Skill (`$12`): https://www.agensi.io/creators/phr-hub-tools
      - Full Commercial Source Kit (`$19`, CLI + HTTP API + Dockerfile + 17 tests + offline docs): https://payhip.com/b/72rfi
 
@@ -102,6 +104,13 @@ Instead of burning 50K–120K LLM tokens or relying on probabilistic guesses, in
 
 3. **Direct Apify Hosted MCP Endpoint (5 Explicit Actors Only — No Wildcard)**:
    `https://mcp.apify.com/?tools=wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync`
+
+## Live x402 HTTP API Gateway (5 Engines · OpenAPI 3.0.3 · ARD v1.0)
+
+- Base URL: https://phrhub-x402-gateway.onrender.com
+- OpenAPI 3.0.3: https://phrhub-x402-gateway.onrender.com/openapi.json
+- ARD Machine Catalog: https://phrhub-x402-gateway.onrender.com/.well-known/ai-catalog.json
+- Paid POST Endpoints (Base Mainnet USDC x402): `/v1/benchguard/audit` (`$0.05`), `/v1/councilaudit/audit` (`$0.05`), `/v1/studiofx/process` (`$0.02`), `/v1/unitecon/audit` (`$0.02`), `/v1/safehook/verify-spec` (`$0.02`)
 
 ## Storefronts & Machine-Readable Catalog
 

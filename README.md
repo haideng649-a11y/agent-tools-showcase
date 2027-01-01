@@ -1,5 +1,6 @@
 # Agent Tools Showcase — Deterministic Utilities for AI Agents, Traders & E-Commerce
 
+[![x402 Live API](https://img.shields.io/badge/x402%20API-Live%205--Engine%20Base%20USDC-059669)](https://phrhub-x402-gateway.onrender.com/openapi.json)
 [![MCPize Live x402](https://img.shields.io/badge/MCPize-Live%20Base%20USDC%20x402-7c3aed)](https://mcpize.com/mcp/phrhub-devsec-eval-mcp)
 [![MCP Ready](https://img.shields.io/badge/MCP-Apify%20Hosted%20%7C%20Universal-0ea5e9)](https://mcp.apify.com)
 [![llms.txt](https://img.shields.io/badge/AI%20Discovery-llms.txt%20%7C%20agents.json-8b5cf6)](https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/llms.txt)
@@ -25,8 +26,8 @@ A curated suite of **12 fast, deterministic, read-only & local-first developer t
 | # | Tool | What It Solves | Live Channels | Pricing |
 | :-: | :--- | :--- | :--- | :--- |
 | **1** | **[BenchGuard](#1-benchguard--ai-eval-anti-cheat-leak--mutation-auditor)** | *"Your eval is leaking."* Catches SWE-bench/Docker `COPY tests/`, `USER root`, `assert True` & `nop>0` cheats | **[MCPize x402 LIVE](https://mcpize.com/mcp/phrhub-devsec-eval-mcp)** · **[Payhip Kit](https://payhip.com/b/uq8zX)** · [Whop](https://whop.com/featherlight-flow/products/) · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) | **`$0.05/call` x402** · **`$29`** Kit · **`$19`** Skill |
-| **2** | **[StudioFX Cutout & Shadow](#2-studiofx-cutout--shadow--product-shadow-halo-fix--3d-badges)** | *"rembg cut it out. StudioFX makes it sellable."* Pure-CPU halo removal, physical ground shadows & 3D badges | **[Payhip Kit](https://payhip.com/b/1SXuU)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$19`** Kit · **`$12`** Skill · `$0.02/img` API |
-| **3** | **[UnitEcon & AdBleed Guard](#3-unitecon--adbleed-guard--post-return-roas--ppc-circuit-breaker)** | *"See the break-even ROAS you actually need after returns."* `r/(1-r)` margin math + Amazon/Google/EU PPC auditor | **[Payhip Kit](https://payhip.com/b/72rfi)** · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) · HTTP/x402 | **`$19`** Kit · **`$12`** Skill · `$0.02/audit` API |
+| **2** | **[StudioFX Cutout & Shadow](#2-studiofx-cutout--shadow--product-shadow-halo-fix--3d-badges)** | *"rembg cut it out. StudioFX makes it sellable."* Pure-CPU halo removal, physical ground shadows & 3D badges | **[x402 API LIVE](https://phrhub-x402-gateway.onrender.com/openapi.json)** · **[Payhip Kit](https://payhip.com/b/1SXuU)** · [Whop](https://whop.com/featherlight-flow/products/) · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) | **`$0.02/img` x402** · **`$19`** Kit · **`$12`** Skill |
+| **3** | **[UnitEcon & AdBleed Guard](#3-unitecon--adbleed-guard--post-return-roas--ppc-circuit-breaker)** | *"See the break-even ROAS you actually need after returns."* `r/(1-r)` margin math + Amazon/Google/EU PPC auditor | **[x402 API LIVE](https://phrhub-x402-gateway.onrender.com/openapi.json)** · **[Payhip Kit](https://payhip.com/b/72rfi)** · [Whop](https://whop.com/featherlight-flow/products/) · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) | **`$0.02/audit` x402** · **`$19`** Kit · **`$12`** Skill |
 | **4** | **[CouncilAudit](#4-councilaudit--pr-excerpt-slicer--freeze-green-regression-lock)** | *"Catch AI-invented `file:line` citations before paying a reviewer."* Anti-injection slicer + SQLite Freeze-Green lock | **[MCPize x402 LIVE](https://mcpize.com/mcp/phrhub-devsec-eval-mcp)** · **[Payhip Kit](https://payhip.com/b/UhjEl)** · [Whop](https://whop.com/featherlight-flow/products/) · [Agensi Skill](https://www.agensi.io/creators/phr-hub-tools) | **`$0.03/$0.02` x402** · **`$19`** Kit · **`$15`** Skill |
 | **5** | **[PureWhiteQA](#5-purewhiteqa--amazon-pure-white-ffffff-image-checker--fixer)** | Zero-LLM `#FFFFFF` compliance audit, halo/shadow-cliff QA & lossless edge-connected auto-fix | [Apify Store](https://apify.com/wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor) · **[Payhip Kit](https://payhip.com/b/VN3R5)** · [Agensi](https://www.agensi.io/creators/phr-hub-tools) · [Pro Ext](https://checkout.freemius.com/app/52082/plan/92508/licenses/1/) | **`$0.008/$0.02`** · **`$19`** Kit · **`$9`** Skill · **`$6.99/mo`** Pro |
 | **6** | **[AgentGuard & ShadowSave](#6-agentguard--shadowsave--ai-undo--loop-guard)** | 1-click AI multi-file undo without touching `.git` + kills infinite retry loops | [VS Code](https://marketplace.visualstudio.com/items?itemName=phr-hubtools.agentguard-shadowsave) · [Open VSX](https://open-vsx.org/extension/agentguard/agentguard-shadowsave) · [Pro](https://checkout.freemius.com/app/52078/plan/92506/licenses/1/) · **[Payhip Kit](https://payhip.com/b/lLRgx)** · [Agensi](https://www.agensi.io/creators/phr-hub-tools) | **Free Core** · **`$2.99/mo` / `$8.99`** Pro · **`$19`** Kit · **`$9`** Skill |
@@ -221,7 +222,14 @@ Connect any MCP client (`Claude`, `Cursor`, `Windsurf`, `Codex`, `VS Code`, `Cli
 }
 ```
 
-### 2. Multi-Agent Frameworks & Automation Nodes (n8n · Dify · Coze · LangChain · CrewAI · AutoGen · OpenClaw · AgentKit · ElizaOS)
+### 2. Live 5-Engine Pay-Per-Call x402 REST & OpenAPI 3.0.3 Gateway (Base Mainnet USDC · 0% Protocol Fee)
+
+- **Gateway Base URL**: `https://phrhub-x402-gateway.onrender.com`
+- **OpenAPI 3.0.3 Spec**: `https://phrhub-x402-gateway.onrender.com/openapi.json`
+- **ARD v1.0 Machine Catalog**: `https://phrhub-x402-gateway.onrender.com/.well-known/ai-catalog.json`
+- **Endpoints (`HTTP 402` Base Mainnet USDC)**: `POST /v1/benchguard/audit` (`$0.05`), `POST /v1/councilaudit/audit` (`$0.05`), `POST /v1/studiofx/process` (`$0.02`), `POST /v1/unitecon/audit` (`$0.02`), `POST /v1/safehook/verify-spec` (`$0.02`)
+
+### 3. Multi-Agent Frameworks & Automation Nodes (n8n · Dify · Coze · LangChain · CrewAI · AutoGen · OpenClaw · AgentKit · ElizaOS)
 
 - **Point any AI router or agent crawler directly to our machine-readable manifests**:
   - `https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/llms.txt`

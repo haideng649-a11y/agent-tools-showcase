@@ -35,6 +35,20 @@
     "Coinbase AgentKit",
     "ElizaOS"
   ],
+  "x402_rest_gateway": {
+    "provider": "PHR-HUB Unified x402 Gateway (Render HTTPS)",
+    "base_url": "https://phrhub-x402-gateway.onrender.com",
+    "openapi_url": "https://phrhub-x402-gateway.onrender.com/openapi.json",
+    "ard_catalog_url": "https://phrhub-x402-gateway.onrender.com/.well-known/ai-catalog.json",
+    "billing_model": "x402-base-mainnet-usdc-pay-per-call",
+    "endpoints": {
+      "/v1/benchguard/audit": 0.05,
+      "/v1/councilaudit/audit": 0.05,
+      "/v1/studiofx/process": 0.02,
+      "/v1/unitecon/audit": 0.02,
+      "/v1/safehook/verify-spec": 0.02
+    }
+  },
   "mcpize_hosted_x402_mcp": {
     "provider": "MCPize Hosted Streamable HTTP MCP",
     "marketplace_url": "https://mcpize.com/mcp/phrhub-devsec-eval-mcp",
@@ -102,6 +116,7 @@
       ],
       "protocols": ["CLI", "HTTP JSON API", "x402", "SKILL.md"],
       "channels": {
+        "x402_api": "https://phrhub-x402-gateway.onrender.com/v1/studiofx/process",
         "payhip_kit": "https://payhip.com/b/1SXuU",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
       },
@@ -119,6 +134,7 @@
       ],
       "protocols": ["CLI", "HTTP JSON API", "x402", "SKILL.md", "Docker"],
       "channels": {
+        "x402_api": "https://phrhub-x402-gateway.onrender.com/v1/unitecon/audit",
         "payhip_kit": "https://payhip.com/b/72rfi",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
       },
