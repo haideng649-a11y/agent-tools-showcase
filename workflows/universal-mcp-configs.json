@@ -1,0 +1,143 @@
+{
+  "schemaNote": "Client-specific MCP configuration examples. Choose ONLY the block matching your client — local stdio, remote HTTP, JSON keys (`url` vs `serverUrl`), secret interpolation, and TOML syntax differ across clients. Local `phr-hub-mcp` is pinned to commit 6e62ec82e3cb43aee45c2f9607e129ef3325729f.",
+  "secretHygiene": {
+    "policy": "Never paste live API tokens directly into shell argv/history or commit config files containing secrets to Git. Prefer environment-variable interpolation (`${APIFY_TOKEN}`, `${env:APIFY_TOKEN}`, VS Code `${input:apify-token}`) or your client's secure secret store.",
+    "leastPrivilegeAndRotation": "Use a dedicated, least-privilege Apify token scoped strictly to your intended usage, restrict local config file permissions (`chmod 600`), monitor Apify spend limits, and rotate/revoke tokens immediately upon suspected exposure or offboarding."
+  },
+  "claude_desktop_local_stdio": {
+    "formatNote": "Paste into `claude_desktop_config.json` (local stdio servers ONLY). For remote HTTP MCP servers in Claude Desktop, do NOT put remote URLs in `claude_desktop_config.json` — add them via Claude Desktop Settings -> Connectors (see `claude_desktop_remote_connectors_note`). Note: Claude Desktop `env` maps may not expand `${env:...}` in all builds; if using `phr-hub-mcp-local-all`, store a dedicated least-privilege token with `chmod 600` permissions, never commit the config file, and rotate on exposure (or start with zero-secret `phr-hub-mcp-local-dev`).",
+    "mcpServers": {
+      "phr-hub-mcp-local-dev": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "github:haideng649-a11y/phr-hub-mcp#6e62ec82e3cb43aee45c2f9607e129ef3325729f",
+          "--profile",
+          "dev"
+        ]
+      },
+      "phr-hub-mcp-local-all": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "github:haideng649-a11y/phr-hub-mcp#6e62ec82e3cb43aee45c2f9607e129ef3325729f",
+          "--profile",
+          "all"
+        ],
+        "env": {
+          "APIFY_TOKEN": "<SET_DEDICATED_LEAST_PRIVILEGE_APIFY_TOKEN_AND_CHMOD_600>",
+          "PHRHUB_SESSION_MAX_USD": "0.50"
+        }
+      }
+    }
+  },
+  "claude_desktop_remote_connectors_note": {
+    "howToAdd": "In Claude Desktop, open Settings -> Connectors -> Add custom connector and supply the remote Streamable HTTP URL.",
+    "apify5ActorsUrl": "https://mcp.apify.com/?tools=wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync",
+    "mcpizeX402Url": "https://phrhub-devsec-eval-mcp.mcpize.run/mcp",
+    "paymentPrerequisite": "Direct calls to MCPize x402 require an x402-capable client/proxy or MCPize CLI (`mcpize install phrhub-devsec-eval-mcp`, Base Mainnet USDC $0.02-$0.05/call). Direct Apify Hosted MCP calls are billed directly to your Apify account and are NOT governed by `PHRHUB_SESSION_MAX_USD`."
+  },
+  "claude_code_cli_commands": [
+    "# Local stdio bridge (dev profile, 2 offline tools, zero secrets):",
+    "claude mcp add phr-hub-dev -- npx -y github:haideng649-a11y/phr-hub-mcp#6e62ec82e3cb43aee45c2f9607e129ef3325729f --profile dev",
+    "# Remote Apify Hosted MCP (explicit 5-Actor allowlist, billed to your Apify account).",
+    "# Export a dedicated least-privilege APIFY_TOKEN in your environment first; single quotes keep",
+    "# the literal `${APIFY_TOKEN}` reference out of shell history/argv so Claude Code resolves it at runtime:",
+    "claude mcp add --transport http phrhub-apify \"https://mcp.apify.com/?tools=wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync\" --header 'Authorization: Bearer ${APIFY_TOKEN}'",
+    "# Remote MCPize Streamable HTTP (requires Base Mainnet USDC x402-capable client/proxy or `mcpize install phrhub-devsec-eval-mcp`):",
+    "claude mcp add --transport http phrhub-mcpize https://phrhub-devsec-eval-mcp.mcpize.run/mcp"
+  ],
+  "cursor_json": {
+    "formatNote": "Cursor (`~/.cursor/mcp.json` or `.cursor/mcp.json`). Uses `url` for remote Streamable HTTP MCP servers and `${env:APIFY_TOKEN}` so live tokens are read from your environment instead of stored in plaintext (on macOS/Linux GUI launches, export `APIFY_TOKEN` in your login environment or launch Cursor from your terminal). Use a dedicated least-privilege token, protect file permissions, and rotate if exposed. MCPize x402 requires an x402-capable client/proxy or `mcpize install phrhub-devsec-eval-mcp` (Base Mainnet USDC, $0.02-$0.05/call).",
+    "mcpServers": {
+      "phrhub-devsec-eval-mcpize": {
+        "url": "https://phrhub-devsec-eval-mcp.mcpize.run/mcp"
+      },
+      "phrhub-apify-5-actors": {
+        "url": "https://mcp.apify.com/?tools=wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync",
+        "headers": {
+          "Authorization": "Bearer ${env:APIFY_TOKEN}"
+        }
+      },
+      "phr-hub-mcp-local-dev": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "github:haideng649-a11y/phr-hub-mcp#6e62ec82e3cb43aee45c2f9607e129ef3325729f",
+          "--profile",
+          "dev"
+        ]
+      }
+    }
+  },
+  "windsurf_json": {
+    "formatNote": "Windsurf (`~/.codeium/windsurf/mcp_config.json`). Uses `serverUrl` (NOT `url`) for remote HTTP MCP servers and `${env:APIFY_TOKEN}` so live tokens are read from your environment instead of stored in plaintext. Use a dedicated least-privilege token, protect file permissions, and rotate if exposed. MCPize x402 requires an x402-capable client/proxy or `mcpize install phrhub-devsec-eval-mcp` (Base Mainnet USDC, $0.02-$0.05/call).",
+    "mcpServers": {
+      "phrhub-devsec-eval-mcpize": {
+        "serverUrl": "https://phrhub-devsec-eval-mcp.mcpize.run/mcp"
+      },
+      "phrhub-apify-5-actors": {
+        "serverUrl": "https://mcp.apify.com/?tools=wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync",
+        "headers": {
+          "Authorization": "Bearer ${env:APIFY_TOKEN}"
+        }
+      },
+      "phr-hub-mcp-local-dev": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "github:haideng649-a11y/phr-hub-mcp#6e62ec82e3cb43aee45c2f9607e129ef3325729f",
+          "--profile",
+          "dev"
+        ]
+      }
+    }
+  },
+  "vscode_copilot": {
+    "formatNote": "Official VS Code `.vscode/mcp.json` schema (`servers` key + `type: 'http'|'stdio'` + masked `promptString` input so tokens are never committed to Git). Use a dedicated least-privilege token and rotate if exposed. MCPize x402 requires an x402-capable client/proxy or `mcpize install phrhub-devsec-eval-mcp` (Base Mainnet USDC, $0.02-$0.05/call).",
+    "servers": {
+      "phrhub-devsec-eval-mcpize": {
+        "type": "http",
+        "url": "https://phrhub-devsec-eval-mcp.mcpize.run/mcp"
+      },
+      "phrhub-apify-5-actors": {
+        "type": "http",
+        "url": "https://mcp.apify.com/?tools=wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync",
+        "headers": {
+          "Authorization": "Bearer ${input:apify-token}"
+        }
+      },
+      "phr-hub-mcp-local-dev": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "github:haideng649-a11y/phr-hub-mcp#6e62ec82e3cb43aee45c2f9607e129ef3325729f",
+          "--profile",
+          "dev"
+        ]
+      }
+    },
+    "inputs": [
+      {
+        "type": "promptString",
+        "id": "apify-token",
+        "description": "Apify API Token (least-privilege; rotate if exposed)",
+        "password": true
+      }
+    ]
+  },
+  "codex_cli_toml_example": [
+    "# Paste into ~/.codex/config.toml (Codex CLI uses TOML, not JSON):",
+    "[mcp_servers.phr_hub_mcp_dev]",
+    "command = \"npx\"",
+    "args = [\"-y\", \"github:haideng649-a11y/phr-hub-mcp#6e62ec82e3cb43aee45c2f9607e129ef3325729f\", \"--profile\", \"dev\"]",
+    "",
+    "# PREREQUISITE (Base Mainnet USDC x402, $0.02-$0.05/call):",
+    "# Direct calls to the remote MCPize endpoint return HTTP 402 Payment Required unless your MCP",
+    "# client/proxy supports Base Mainnet USDC x402 signing (or install via MCPize CLI:",
+    "# `mcpize install phrhub-devsec-eval-mcp`). For zero-cost offline testing first, use `phr_hub_mcp_dev` above.",
+    "[mcp_servers.phrhub_devsec_eval_mcpize]",
+    "url = \"https://phrhub-devsec-eval-mcp.mcpize.run/mcp\""
+  ]
+}

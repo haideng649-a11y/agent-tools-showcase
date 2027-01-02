@@ -1,0 +1,320 @@
+{
+  "name": "PHR-HUB Self-Hosted E-Commerce Guard (Sequential Fail-Fast: UnitEcon -> StudioFX -> PureWhiteQA Apify)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "phrhub-ecommerce-guard",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_N8N_WEBHOOK_HEADER_AUTH_ID",
+          "name": "PHR-HUB Webhook Secret (Header: X-Webhook-Secret)"
+        }
+      },
+      "notes": "n8n 1.x & 2.0 compatible (ZERO $env access in Code nodes). Sequential fail-fast flow runs pre-flight initial-URL validation and self-hosted UnitEcon + StudioFX BEFORE the paid Apify PureWhiteQA call so invalid inputs or self-hosted failures never burn Apify spend. Note on SSRF defense layers & residual risks: the n8n Code node enforces pre-flight validation on the INITIAL URL only (HTTPS on default port 443, no credentials, blocks literal SELF_HOSTED_GATEWAY_URL hostname, private/loopback/metadata IPs, non-global IPv6, and internal hostnames). Downstream fetchers enforce DNS-based SSRF checks per redirect hop — self-hosted StudioFX uses DNS-pinned TCP/TLS sockets (studiofx_core.py) and Apify PureWhiteQA uses per-hop getaddrinfo (main.py, residual TOCTOU DNS-rebinding risk) — HOWEVER neither downstream fetcher restricts redirects to port 443 or blocks public-IP redirects/aliases pointing back to your self-hosted gateway; isolate egress at your network firewall if redirect-to-gateway isolation is required. Setup: (1) Create 3 n8n Header Auth credentials: Webhook Secret (X-Webhook-Secret), Self-Hosted PHR-HUB API Key (X-API-Key), Apify Bearer (Authorization: Bearer <APIFY_TOKEN>). (2) Replace SELF_HOSTED_GATEWAY_URL in the Validate Input node with your own https:// self-hosted gateway base URL (optional path prefix supported; never the public Render x402 host). Required webhook JSON fields: skuName, imageUrl, cutoutImageUrl, listPrice, cogs, outboundShipping, returnShipping, returnRate (optional: marketplace default 'amazon', autoFixWhite default false).",
+      "id": "node-webhook-trigger",
+      "name": "SKU Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// n8n 2.0 safe: no process.env or $env access inside Code node.\n// Pre-flight literal-host validation only; DNS/redirect SSRF defense is enforced downstream by StudioFX (DNS-pinned sockets) and PureWhiteQA.\n// Replace placeholder with your own self-hosted HTTPS gateway base URL (optional non-root path prefix allowed):\nconst SELF_HOSTED_GATEWAY_URL = 'https://REPLACE-WITH-YOUR-SELF-HOSTED-GATEWAY.example';\nconst b = $json.body && typeof $json.body === 'object' && !Array.isArray($json.body) ? $json.body : $json;\nif (!b || typeof b !== 'object' || Array.isArray(b)) {\n  throw new Error('Webhook payload must be a JSON object.');\n}\n\nconst DISALLOWED_GATEWAY_HOSTS = new Set([\n  'replace-with-your-self-hosted-gateway.example',\n  'phrhub-x402-gateway.onrender.com',\n]);\n\nconst normalizeHost = (rawHostname) => String(rawHostname || '').trim().toLowerCase().replace(/[.\\u3002\\uff0e\\uff61]+$/g, '');\n\nconst gwRaw = String(SELF_HOSTED_GATEWAY_URL || '').trim().replace(/\\/+$/, '');\nlet gwUrl;\ntry { gwUrl = new URL(gwRaw); } catch { throw new Error('Configure SELF_HOSTED_GATEWAY_URL to a valid https:// base URL.'); }\nif (gwUrl.protocol !== 'https:' || gwUrl.username || gwUrl.password || gwUrl.search || gwUrl.hash) {\n  throw new Error('SELF_HOSTED_GATEWAY_URL must be a strict https:// base URL without credentials, query, or fragment.');\n}\nconst gwHost = normalizeHost(gwUrl.hostname);\nif (!gwHost || DISALLOWED_GATEWAY_HOSTS.has(gwHost)) {\n  throw new Error('Replace SELF_HOSTED_GATEWAY_URL with your own self-hosted gateway (never the public Render x402 host).');\n}\nconst gwPathSegments = gwUrl.pathname.split('/').filter(Boolean);\nconst gwRawPath = gwRaw.replace(/^https:\\/\\/[^/?#]*/i, '');\nif (/(^|\\/)(\\.\\.?|%2e|%2e%2e)(\\/|$)/i.test(gwRawPath) || gwPathSegments.some((seg) => seg === '.' || seg === '..')) {\n  throw new Error('SELF_HOSTED_GATEWAY_URL path must not contain dot traversal segments.');\n}\nconst gwPort = gwUrl.port ? `:${gwUrl.port}` : '';\nconst gwPrefix = gwPathSegments.length ? `/${gwPathSegments.join('/')}` : '';\nconst gatewayBase = `https://${gwHost}${gwPort}${gwPrefix}`;\n\nconst isPrivateOrReservedIpv4 = (parts) => {\n  if (parts.length !== 4 || parts.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return true;\n  const [o1, o2, o3] = parts;\n  if (o1 === 0 || o1 === 10 || o1 === 127) return true;\n  if (o1 === 100 && o2 >= 64 && o2 <= 127) return true;\n  if (o1 === 169 && o2 === 254) return true;\n  if (o1 === 172 && o2 >= 16 && o2 <= 31) return true;\n  if (o1 === 192 && o2 === 168) return true;\n  if (o1 === 192 && o2 === 0 && (o3 === 0 || o3 === 2)) return true;\n  if (o1 === 198 && (o2 === 18 || o2 === 19)) return true;\n  if (o1 === 198 && o2 === 51 && o3 === 100) return true;\n  if (o1 === 203 && o2 === 0 && o3 === 113) return true;\n  if (o1 >= 224) return true;\n  return false;\n};\n\nconst isUnsafeLiteralHost = (rawHostname) => {\n  const host = normalizeHost(rawHostname);\n  if (!host || host === gwHost) return true;\n  if (host.startsWith('[') && host.endsWith(']')) {\n    const inner = host.slice(1, -1).toLowerCase();\n    const firstGroupMatch = inner.match(/^([0-9a-f]{1,4}):/);\n    if (!firstGroupMatch) return true;\n    const firstHextet = parseInt(firstGroupMatch[1], 16);\n    if (firstHextet < 0x2000 || firstHextet > 0x3fff) return true;\n    if (inner.startsWith('2001::') || inner.startsWith('2001:0:') || inner.startsWith('2001:1:') || inner.startsWith('2001:2:') || inner.startsWith('2001:10:') || inner.startsWith('2001:20:') || inner.startsWith('2001:db8:') || inner.startsWith('2002:')) return true;\n    return false;\n  }\n  if (/^\\d{1,3}(\\.\\d{1,3}){3}$/.test(host)) {\n    return isPrivateOrReservedIpv4(host.split('.').map(Number));\n  }\n  if (\n    host === 'localhost' ||\n    host === 'metadata' ||\n    host === 'metadata.google.internal' ||\n    host === 'instance-data' ||\n    !host.includes('.') ||\n    /\\.(localhost|local|internal|localdomain|home\\.arpa|lan|corp|intranet)$/.test(host)\n  ) {\n    return true;\n  }\n  return false;\n};\n\nconst requireSafeHttpsImageUrl = (rawVal, label) => {\n  if (typeof rawVal !== 'string' || !rawVal.trim()) {\n    throw new Error(`${label} is required and must be a non-empty https:// URL string.`);\n  }\n  let parsed;\n  try { parsed = new URL(rawVal.trim()); } catch { throw new Error(`Invalid ${label}: ${rawVal}`); }\n  if (parsed.protocol !== 'https:') throw new Error(`${label} must use https://`);\n  if (parsed.port && parsed.port !== '443') throw new Error(`${label} must use standard HTTPS port 443.`);\n  if (parsed.username || parsed.password) throw new Error(`${label} must not contain embedded credentials.`);\n  if (isUnsafeLiteralHost(parsed.hostname)) {\n    throw new Error(`${label} points to a disallowed gateway, local, private, link-local, or internal host.`);\n  }\n  return parsed.href;\n};\n\nif (typeof b.skuName !== 'string') {\n  throw new Error('skuName is required and must be a string.');\n}\nconst skuName = b.skuName.trim();\nif (!skuName || skuName.length > 120 || /[\\x00-\\x1f\\x7f]/.test(skuName)) {\n  throw new Error('skuName must be a non-empty printable string of 1..120 characters.');\n}\n\nconst imageUrl = requireSafeHttpsImageUrl(b.imageUrl, 'imageUrl');\nconst cutoutImageUrl = requireSafeHttpsImageUrl(b.cutoutImageUrl, 'cutoutImageUrl');\n\nif (b.autoFixWhite !== undefined && typeof b.autoFixWhite !== 'boolean') {\n  throw new Error('autoFixWhite must be a strict JSON boolean (true or false).');\n}\nconst autoFixWhite = b.autoFixWhite === undefined ? false : b.autoFixWhite;\n\nif (b.marketplace !== undefined && typeof b.marketplace !== 'string') {\n  throw new Error('marketplace must be a string (amazon, shopify, or ebay).');\n}\nconst marketplace = (b.marketplace === undefined ? 'amazon' : b.marketplace).trim().toLowerCase();\nif (!['amazon', 'shopify', 'ebay'].includes(marketplace)) {\n  throw new Error(`Unsupported marketplace: ${marketplace}`);\n}\n\nconst requireFiniteNumber = (val, min, max, name) => {\n  if (typeof val !== 'number' || !Number.isFinite(val)) {\n    throw new Error(`${name} is required and must be a finite JSON number.`);\n  }\n  if (val < min || val > max) {\n    throw new Error(`${name} must be in [${min}, ${max}].`);\n  }\n  return val;\n};\n\nconst listPrice = requireFiniteNumber(b.listPrice, 0.01, 1000000, 'listPrice');\nconst cogs = requireFiniteNumber(b.cogs, 0, 1000000, 'cogs');\nconst outboundShipping = requireFiniteNumber(b.outboundShipping, 0, 100000, 'outboundShipping');\nconst returnShipping = requireFiniteNumber(b.returnShipping, 0, 100000, 'returnShipping');\nconst returnRate = requireFiniteNumber(b.returnRate, 0, 0.9499, 'returnRate');\nconst correlationId = `${skuName}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;\n\nreturn {\n  json: {\n    correlationId,\n    gatewayBase,\n    skuName,\n    imageUrl,\n    cutoutImageUrl,\n    marketplace,\n    autoFixWhite,\n    listPrice,\n    cogs,\n    outboundShipping,\n    returnShipping,\n    returnRate\n  }\n};"
+      },
+      "id": "node-validate-input",
+      "name": "Validate Input & Self-Hosted Config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.gatewayBase + '/v1/unitecon/audit' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ mode: 'econ', econ: { sku_name: $json.skuName, list_price: $json.listPrice, cogs: $json.cogs, outbound_shipping: $json.outboundShipping, return_shipping: $json.returnShipping, return_rate: $json.returnRate } }) }}",
+        "options": {
+          "timeout": 60000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_PHRHUB_API_KEY_HEADER_AUTH_ID",
+          "name": "Self-Hosted PHR-HUB API Key (Header: X-API-Key)"
+        }
+      },
+      "id": "node-unitecon-audit",
+      "name": "UnitEcon Post-Return ROAS Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const prev = $('Validate Input & Self-Hosted Config').item.json;\nconst statusCode = $json.statusCode;\nconst body = $json.body;\nif (statusCode !== 200) {\n  throw new Error(`UnitEcon returned unexpected HTTP ${statusCode} (redirects and non-200 responses are rejected).`);\n}\nif (!body || typeof body !== 'object' || Array.isArray(body) || body.ok !== true) {\n  throw new Error('UnitEcon response failed schema validation (expected JSON object with ok=true).');\n}\nif (body.demoMode === true || body.unitEconomics !== undefined) {\n  throw new Error('UnitEcon returned a demo payload instead of mode=econ audit output.');\n}\nif (!['PASS', 'WARN', 'FAIL'].includes(body.verdict) || body.skuName !== prev.skuName) {\n  throw new Error('UnitEcon response missing valid verdict (PASS|WARN|FAIL) or mismatched skuName.');\n}\nconst m = body.truePostReturnMetrics;\nif (\n  !m ||\n  typeof m !== 'object' ||\n  Array.isArray(m) ||\n  typeof m.netProfitPerKeptUnit !== 'number' ||\n  !Number.isFinite(m.netProfitPerKeptUnit) ||\n  typeof m.safeMaxCpaGrossOrder !== 'number' ||\n  !Number.isFinite(m.safeMaxCpaGrossOrder)\n) {\n  throw new Error('UnitEcon response missing finite truePostReturnMetrics fields.');\n}\nreturn {\n  json: {\n    ...prev,\n    unitEcon: body\n  }\n};"
+      },
+      "id": "node-validate-ue",
+      "name": "Validate UnitEcon Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.gatewayBase + '/v1/studiofx/process' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ imageUrl: $json.cutoutImageUrl, options: { targetSize: 1440, fillRatio: 0.8, shadowStrength: 0.65, canvasMode: 'white', backgroundColor: '#FFFFFF' } }) }}",
+        "options": {
+          "timeout": 60000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_PHRHUB_API_KEY_HEADER_AUTH_ID",
+          "name": "Self-Hosted PHR-HUB API Key (Header: X-API-Key)"
+        }
+      },
+      "id": "node-studiofx-render",
+      "name": "StudioFX Ground Shadow Render",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        980,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const prev = $('Validate UnitEcon Response').item.json;\nconst statusCode = $json.statusCode;\nconst body = $json.body;\nif (statusCode !== 200) {\n  throw new Error(`StudioFX returned unexpected HTTP ${statusCode} (redirects and non-200 responses are rejected).`);\n}\nif (!body || typeof body !== 'object' || Array.isArray(body) || body.ok !== true) {\n  throw new Error('StudioFX response failed schema validation (expected JSON object with ok=true).');\n}\nif (\n  body.demoMode !== false ||\n  !['image/png', 'image/jpeg', 'image/webp'].includes(body.contentType) ||\n  typeof body.outputBytes !== 'number' ||\n  !Number.isInteger(body.outputBytes) ||\n  body.outputBytes <= 0 ||\n  typeof body.outputBase64 !== 'string' ||\n  body.outputBase64.length === 0 ||\n  body.outputBase64.length % 4 !== 0 ||\n  !/^[A-Za-z0-9+/]+={0,2}$/.test(body.outputBase64)\n) {\n  throw new Error('StudioFX response missing valid demoMode=false, allowlisted contentType, outputBytes, or strict base64 payload.');\n}\nconst padLen = body.outputBase64.endsWith('==') ? 2 : body.outputBase64.endsWith('=') ? 1 : 0;\nconst decodedBytes = (body.outputBase64.length / 4) * 3 - padLen;\nif (decodedBytes !== body.outputBytes) {\n  throw new Error(`StudioFX outputBase64 decoded size (${decodedBytes} bytes) does not match outputBytes (${body.outputBytes}).`);\n}\nreturn {\n  json: {\n    ...prev,\n    studioFX: body\n  }\n};"
+      },
+      "id": "node-validate-sfx",
+      "name": "Validate StudioFX Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/wrought_evidence~purewhiteqa-ecommerce-white-bg-auditor/run-sync-get-dataset-items?maxTotalChargeUsd=0.05",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ imageUrls: [$json.imageUrl], marketplacePreset: $json.marketplace, autoFixWhite: $json.autoFixWhite }) }}",
+        "options": {
+          "timeout": 60000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": false,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
+          "name": "Apify API Token (Header: Authorization, Value: Bearer <APIFY_TOKEN>)"
+        }
+      },
+      "id": "node-purewhiteqa-apify",
+      "name": "PureWhiteQA Apify White-BG Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1420,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const prev = $('Validate StudioFX Response').item.json;\nconst statusCode = $json.statusCode;\nconst body = $json.body;\nif (statusCode !== 200 && statusCode !== 201) {\n  throw new Error(`PureWhiteQA returned unexpected HTTP ${statusCode} (redirects and non-200/201 responses are rejected).`);\n}\nif (!Array.isArray(body) || body.length !== 1) {\n  throw new Error(`PureWhiteQA must return a 1-item JSON array for single-image audit (got ${Array.isArray(body) ? body.length : typeof body}).`);\n}\nconst pw = body[0];\nif (!pw || typeof pw !== 'object' || Array.isArray(pw)) {\n  throw new Error('PureWhiteQA item is not a JSON object.');\n}\nif (pw.status !== 'PASS' && pw.status !== 'FAIL') {\n  throw new Error(`PureWhiteQA audit failed with status=${String(pw.status)}: ${String(pw.error || 'unexpected status')}`);\n}\nif (\n  typeof pw.passed !== 'boolean' ||\n  (pw.status === 'PASS') !== pw.passed ||\n  typeof pw.score !== 'number' ||\n  !Number.isInteger(pw.score) ||\n  pw.score < 0 ||\n  pw.score > 100 ||\n  !pw.checks ||\n  typeof pw.checks !== 'object' ||\n  Array.isArray(pw.checks)\n) {\n  throw new Error('PureWhiteQA item missing or invalid passed, status, score (0..100 int), or checks object.');\n}\nconst requiredChecks = ['border_pure_white', 'halo_and_fringe', 'shadow_cliff', 'fill_ratio', 'resolution_check'];\nfor (const key of requiredChecks) {\n  const chk = pw.checks[key];\n  if (!chk || typeof chk !== 'object' || Array.isArray(chk) || typeof chk.passed !== 'boolean' || typeof chk.reason !== 'string' || !chk.reason.trim()) {\n    throw new Error(`PureWhiteQA checks.${key} missing valid passed/reason fields.`);\n  }\n}\nif (pw.url !== prev.imageUrl) {\n  throw new Error(`PureWhiteQA returned mismatched image URL (${String(pw.url)} !== ${prev.imageUrl}).`);\n}\nreturn {\n  json: {\n    correlationId: prev.correlationId,\n    skuName: prev.skuName,\n    marketplace: prev.marketplace,\n    pureWhiteQA: pw,\n    unitEcon: prev.unitEcon,\n    studioFX: prev.studioFX\n  }\n};"
+      },
+      "id": "node-validate-pw-assemble",
+      "name": "Validate PureWhiteQA & Assemble Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1640,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "SKU Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Validate Input & Self-Hosted Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Input & Self-Hosted Config": {
+      "main": [
+        [
+          {
+            "node": "UnitEcon Post-Return ROAS Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UnitEcon Post-Return ROAS Audit": {
+      "main": [
+        [
+          {
+            "node": "Validate UnitEcon Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate UnitEcon Response": {
+      "main": [
+        [
+          {
+            "node": "StudioFX Ground Shadow Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "StudioFX Ground Shadow Render": {
+      "main": [
+        [
+          {
+            "node": "Validate StudioFX Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate StudioFX Response": {
+      "main": [
+        [
+          {
+            "node": "PureWhiteQA Apify White-BG Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PureWhiteQA Apify White-BG Audit": {
+      "main": [
+        [
+          {
+            "node": "Validate PureWhiteQA & Assemble Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "phrhub-x402-gateway-n8n-template-v1.6.0"
+  },
+  "versionId": "1.6.0"
+}

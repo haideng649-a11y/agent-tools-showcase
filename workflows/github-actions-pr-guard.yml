@@ -1,0 +1,624 @@
+name: PHR-HUB Self-Hosted PR Guard (BenchGuard + CouncilAudit)
+
+# AUTHENTICATION, TRUST BOUNDARY, COVERAGE & DATA-FLOW NOTICE:
+# - Strictly for SELF-HOSTED deployments of `phrhub-x402-gateway` using `X-API-Key`
+#   (repository secrets PHRHUB_GATEWAY_URL + PHRHUB_API_KEY).
+# - Explicitly REJECTS `phrhub-x402-gateway.onrender.com` (including trailing-dot FQDN / IDNA
+#   variants), placeholder hosts, non-HTTPS URLs, URL credentials, query/fragment, dot-segment
+#   path traversal, invalid ports, and HTTP redirects. Supports IPv6 literal self-hosted URLs.
+# - TRUST BOUNDARY WARNING (WORKFLOW & ACTION TAMPERING): `pull_request` workflows execute the
+#   YAML and composite actions from the PR head commit. A same-repository PR can weaken or remove
+#   this workflow or composite actions unless you enforce GitHub `CODEOWNERS` mandatory maintainer
+#   review on `.github/workflows/**`, `.github/actions/**`, and `.github/CODEOWNERS` (with branch
+#   protection "Require review from Code Owners") OR enforce an org/repo Required Workflow pinned
+#   to the default branch. Without that repository control, this file alone is NOT a tamper-proof
+#   anti-cheat guarantee.
+# - FORK & DEPENDABOT PR BEHAVIOR:
+#   - Ordinary external fork PRs are skipped via the job `if:` condition because GitHub Actions
+#     does not expose repository secrets to fork PRs (note: skipped jobs satisfy GitHub Required
+#     Status Checks unless enforced via a separate maintainer workflow).
+#   - Dependabot PRs only receive secrets configured under Repository Settings -> Secrets and
+#     variables -> Dependabot (if absent, same-repo Dependabot PRs will fail closed until added).
+# - STRICT FAIL-CLOSED POLICY: deletions (`D`) of test/grader/Dockerfile/tasks/test-build/CI
+#   files (including `.github/**`, `tsconfig*.json`, `docker-compose*.yml/yaml`, `pyproject.toml`,
+#   `pytest.ini`, `package.json`, `Makefile`, `Cargo.toml`, etc.), type-changes (`T`) or symlinks,
+#   >60 changed files, >80 collected files, files >120KB, binary/non-UTF-8 files, sensitive
+#   filenames, precautionary secret matches (in files, diff, PR_TITLE, or PR_BODY), diffs >250,000
+#   chars, serialized requests >1,800,000 bytes, OR a triggered BenchGuard check on a repo with no
+#   recognized Dockerfile/test paths ALL exit non-zero rather than warning or silently skipping.
+#   (Repositories using non-standard test layouts such as `e2e/*.cy.ts` must customize
+#   `is_benchguard_test_path` to include their test globs.)
+# - BenchGuard policy: blocks on `grade == "FAIL"` or `criticalFindings > 0`; surfaces `grade == "WARN"`
+#   and `HIGH` findings as non-blocking log warnings (tighten to `grade != "PASS" or high_raw > 0` below
+#   if your repository enforces strict zero-HIGH blocking).
+# - Precautionary regex secret scanning is defense-in-depth only and cannot guarantee secret-free
+#   uploads; review repository data-governance policy before enabling on private repositories.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  deterministic-pr-guard:
+    name: BenchGuard Eval Anti-Cheat & CouncilAudit Citation Check (Self-Hosted)
+    # Skip ordinary external fork PRs cleanly instead of turning them permanently red (fork PRs do not receive repo secrets).
+    if: ${{ github.event.pull_request.head.repo != null && github.event.pull_request.head.repo.fork == false && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run BenchGuard & CouncilAudit against Self-Hosted Gateway
+        env:
+          PHRHUB_GATEWAY_URL: ${{ secrets.PHRHUB_GATEWAY_URL }}
+          PHRHUB_API_KEY: ${{ secrets.PHRHUB_API_KEY }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import ipaddress
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          DISALLOWED_HOSTS = {
+              "phrhub-x402-gateway.onrender.com",
+              "replace-with-your-self-hosted-gateway.example",
+          }
+          SENSITIVE_NAME_RE = re.compile(
+              r"(?:^|/)(?:"
+              r"\.git(?:/|$)|"
+              r"\.env(?:\.|$)|"
+              r"\.envrc$|"
+              r"\.npmrc$|"
+              r"\.pypirc$|"
+              r"\.netrc$|"
+              r"\.git-credentials$|"
+              r"\.docker/config\.json$|"
+              r".*\.pem$|"
+              r".*\.key$|"
+              r".*\.p12$|"
+              r".*\.pfx$|"
+              r".*\.jks$|"
+              r".*\.keystore$|"
+              r"id_rsa(?:\.|$)|"
+              r"id_ed25519(?:\.|$)|"
+              r"id_ecdsa(?:\.|$)|"
+              r"service[-_]?account.*\.json$|"
+              r".*secret.*|"
+              r".*credential.*"
+              r")",
+              re.IGNORECASE,
+          )
+          SECRET_LINE_RE = re.compile(
+              r"(?:"
+              r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----|"
+              r"github_pat_[A-Za-z0-9_]{20,}|"
+              r"gh[pousr]_[A-Za-z0-9]{20,}|"
+              r"sk-proj-[A-Za-z0-9_\-]{20,}|"
+              r"sk_(?:live|test)_[A-Za-z0-9]{16,}|"
+              r"sk-[A-Za-z0-9]{20,}|"
+              r"xox[baprs]-[A-Za-z0-9\-]{10,}|"
+              r"AIza[0-9A-Za-z_\-]{35}|"
+              r"A(?:KIA|SIA)[0-9A-Z]{16}|"
+              r"glpat-[A-Za-z0-9_\-]{20,}|"
+              r"npm_[A-Za-z0-9]{36}|"
+              r"apify_api_[A-Za-z0-9]{20,}"
+              r")"
+          )
+          TEST_AND_BUILD_CONFIG_BASENAMES = {
+              "pyproject.toml",
+              "pytest.ini",
+              "tox.ini",
+              "setup.cfg",
+              "setup.py",
+              "conftest.py",
+              "package.json",
+              "tsconfig.json",
+              "jsconfig.json",
+              "makefile",
+              "gnumakefile",
+              "cargo.toml",
+              "go.mod",
+              "pom.xml",
+              "build.gradle",
+              "build.gradle.kts",
+              "cmakelists.txt",
+              "action.yml",
+              "action.yaml",
+          }
+          TEST_AND_BUILD_CONFIG_PREFIXES = (
+              "jest.config.",
+              "vitest.config.",
+              "cypress.config.",
+              "playwright.config.",
+              "babel.config.",
+              "webpack.config.",
+              "vite.config.",
+              "eslint.config.",
+              "tsconfig.",
+              "docker-compose",
+              "compose.",
+          )
+
+          CODE_AND_CONFIG_EXTENSIONS = (
+              ".py",
+              ".pyi",
+              ".sh",
+              ".bash",
+              ".zsh",
+              ".js",
+              ".jsx",
+              ".mjs",
+              ".cjs",
+              ".ts",
+              ".tsx",
+              ".mts",
+              ".cts",
+              ".go",
+              ".rs",
+              ".java",
+              ".kt",
+              ".rb",
+              ".php",
+              ".c",
+              ".cc",
+              ".cpp",
+              ".h",
+              ".hpp",
+              ".cs",
+              ".swift",
+              ".yml",
+              ".yaml",
+              ".toml",
+              ".ini",
+              ".cfg",
+          )
+
+          MAX_CHANGED_FILES = 60
+          MAX_INLINE_FILES = 80
+          MAX_FILE_BYTES = 120_000
+          MAX_DIFF_CHARS = 250_000
+          MAX_SERIALIZED_BYTES = 1_800_000  # Strictly below 2 MiB gateway body cap
+
+          def fail_closed(reason: str) -> None:
+              print(f"[PR Guard] FAIL-CLOSED: {reason}", file=sys.stderr)
+              sys.exit(1)
+
+          def normalize_host(raw_host: str) -> tuple[str, bool]:
+              """Return (normalized_host, is_ipv6_literal). Empty string on invalid host."""
+              stripped = raw_host.strip()
+              if not stripped:
+                  return "", False
+              if ":" in stripped:
+                  try:
+                      ip_obj = ipaddress.ip_address(stripped)
+                  except ValueError:
+                      return "", False
+                  if isinstance(ip_obj, ipaddress.IPv6Address):
+                      return ip_obj.compressed, True
+                  return "", False
+              no_dots = stripped.rstrip(".\u3002\uff0e\uff61")
+              if not no_dots:
+                  return "", False
+              try:
+                  return no_dots.encode("idna").decode("ascii").lower().rstrip("."), False
+              except UnicodeError:
+                  return "", False
+
+          raw_gateway = (os.environ.get("PHRHUB_GATEWAY_URL") or "").strip().rstrip("/")
+          api_key = (os.environ.get("PHRHUB_API_KEY") or "").strip()
+          if not raw_gateway or not api_key:
+              fail_closed(
+                  "Both PHRHUB_GATEWAY_URL (your self-hosted HTTPS gateway base URL) and PHRHUB_API_KEY "
+                  "repository secrets are required on same-repository PRs (for Dependabot PRs, configure Dependabot secrets)."
+              )
+
+          parsed_gw = urllib.parse.urlparse(raw_gateway)
+          try:
+              gw_port = parsed_gw.port
+          except ValueError as exc:
+              fail_closed(f"Invalid port in PHRHUB_GATEWAY_URL ({exc}): {raw_gateway}")
+          norm_host, is_ipv6 = normalize_host(parsed_gw.hostname or "")
+          path_segments = [seg for seg in (parsed_gw.path or "").split("/") if seg]
+          if (
+              parsed_gw.scheme != "https"
+              or not norm_host
+              or parsed_gw.username
+              or parsed_gw.password
+              or parsed_gw.query
+              or parsed_gw.fragment
+              or parsed_gw.params
+              or any(urllib.parse.unquote(seg) in (".", "..") for seg in path_segments)
+          ):
+              fail_closed(
+                  f"Refusing unsafe PHRHUB_GATEWAY_URL (strict HTTPS base URL without credentials, query, or fragment required): {raw_gateway}"
+              )
+          if norm_host in DISALLOWED_HOSTS:
+              fail_closed(
+                  "Refusing to transmit self-hosted X-API-Key or private source code to the public Render x402 host or placeholder domain."
+              )
+          host_for_url = f"[{norm_host}]" if is_ipv6 else norm_host
+          port_suffix = f":{gw_port}" if gw_port is not None else ""
+          clean_path = f"/{'/'.join(path_segments)}" if path_segments else ""
+          gateway = f"https://{host_for_url}{port_suffix}{clean_path}"
+
+          class _NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  raise urllib.error.HTTPError(
+                      req.full_url, code, f"Refused credential-bearing redirect to {newurl}", headers, fp
+                  )
+
+          opener = urllib.request.build_opener(_NoRedirect())
+
+          base_sha = os.environ["BASE_SHA"]
+          head_sha = os.environ["HEAD_SHA"]
+          pr_title = os.environ.get("PR_TITLE") or "Pull Request Audit"
+          pr_body = os.environ.get("PR_BODY") or ""
+          repo_root = Path(".").resolve()
+
+          if SECRET_LINE_RE.search(pr_title) or SECRET_LINE_RE.search(pr_body):
+              fail_closed("PR_TITLE or PR_BODY matched precautionary secret pattern; refusing upload.")
+
+          # Verify checkout matches exact PR head and resolve exact merge-base used by diff
+          checked_out_head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          if checked_out_head != head_sha:
+              fail_closed(f"Checked-out HEAD ({checked_out_head}) does not match PR HEAD_SHA ({head_sha}); aborting.")
+          merge_base = subprocess.check_output(["git", "merge-base", base_sha, head_sha], text=True).strip()
+
+          # NUL-delimited Git parsing preserves all valid filenames (spaces/quotes/newlines)
+          tracked_raw = subprocess.check_output(["git", "ls-files", "-z"])
+          tracked_files = {p.decode("utf-8", errors="surrogateescape") for p in tracked_raw.split(b"\0") if p}
+
+          # Capture ALL diff statuses (including deletions D and type-changes T) without rename heuristics
+          diff_status_raw = subprocess.check_output(
+              ["git", "diff", "-z", "--name-status", "--no-renames", merge_base, head_sha]
+          )
+          tokens = diff_status_raw.split(b"\0")
+          if tokens and tokens[-1] == b"":
+              tokens = tokens[:-1]
+          if len(tokens) % 2 != 0:
+              fail_closed("Malformed NUL-delimited git diff --name-status output.")
+
+          changed_entries: list[tuple[str, str]] = []
+          for i in range(0, len(tokens), 2):
+              st = tokens[i].decode("ascii", errors="replace").strip()
+              rel = tokens[i + 1].decode("utf-8", errors="surrogateescape")
+              if st not in {"A", "M", "D", "T"} or not rel:
+                  fail_closed(f"Unsupported git diff status {st!r} for {rel!r}.")
+              changed_entries.append((st, rel))
+
+          if len(changed_entries) > MAX_CHANGED_FILES:
+              fail_closed(
+                  f"Changed file count ({len(changed_entries)}) exceeds "
+                  f"{MAX_CHANGED_FILES}-file audit ceiling; refusing partial coverage."
+              )
+
+          # Inspect exact tree modes at BOTH diff endpoints so symlinks/type-changes cannot evade auditing
+          def read_tree_modes(rev: str) -> dict[str, str]:
+              modes: dict[str, str] = {}
+              raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", rev])
+              for entry in raw.split(b"\0"):
+                  if not entry or b"\t" not in entry:
+                      continue
+                  meta, path_b = entry.split(b"\t", 1)
+                  mode = meta.split(b" ", 1)[0].decode("ascii", errors="ignore")
+                  modes[path_b.decode("utf-8", errors="surrogateescape")] = mode
+              return modes
+
+          merge_base_modes = read_tree_modes(merge_base)
+          head_modes = read_tree_modes(head_sha)
+
+          def is_benchguard_test_path(path: str) -> bool:
+              low = path.lower()
+              parts = low.split("/")
+              base = parts[-1]
+              if any(p in ("test", "tests", "__tests__", "spec", "specs") for p in parts[:-1]):
+                  return True
+              return (
+                  base.startswith("test_")
+                  or base.endswith("_test.py")
+                  or base.endswith("_test.go")
+                  or base.endswith(".test.js")
+                  or base.endswith(".spec.js")
+                  or base.endswith(".test.ts")
+                  or base.endswith(".spec.ts")
+                  or base.endswith(".test.mjs")
+              )
+
+          def is_benchguard_grader_path(path: str) -> bool:
+              parts = path.lower().split("/")
+              return any(p in ("solution", "solutions", "oracle", "grader", "verifier") for p in parts)
+
+          def is_dockerfile_path(path: str) -> bool:
+              base = path.lower().split("/")[-1]
+              return base == "dockerfile" or base.startswith("dockerfile.") or base.endswith(".dockerfile")
+
+          def is_test_build_or_ci_config_path(path: str) -> bool:
+              low = path.lower()
+              base = low.split("/")[-1]
+              if low.startswith(".github/"):
+                  return True
+              if base in TEST_AND_BUILD_CONFIG_BASENAMES:
+                  return True
+              return base.startswith(TEST_AND_BUILD_CONFIG_PREFIXES)
+
+          def validate_safe_repo_file(rel: str) -> Path:
+              if rel not in tracked_files:
+                  fail_closed(f"Required file is not git-tracked: {rel}")
+              if SENSITIVE_NAME_RE.search(rel):
+                  fail_closed(f"Refusing sensitive filename in audited PR scope: {rel}")
+              if merge_base_modes.get(rel) == "120000" or head_modes.get(rel) == "120000":
+                  fail_closed(f"Refusing git symlink in audited PR scope: {rel}")
+              raw_path = repo_root / rel
+              if raw_path.is_symlink():
+                  fail_closed(f"Refusing filesystem symlink in audited PR scope: {rel}")
+              for parent in raw_path.parents:
+                  if parent == repo_root:
+                      break
+                  if parent.is_symlink():
+                      fail_closed(f"Refusing symlink parent directory in audited PR scope: {rel}")
+              resolved = raw_path.resolve()
+              try:
+                  resolved.relative_to(repo_root)
+              except ValueError:
+                  fail_closed(f"Refusing path escaping repository root: {rel}")
+              if not resolved.is_file():
+                  fail_closed(f"Refusing non-regular file in audited PR scope: {rel}")
+              return resolved
+
+          def load_safe_text_strict(rel: str, dest: dict[str, str], label: str) -> None:
+              if rel in dest:
+                  return
+              resolved = validate_safe_repo_file(rel)
+              size = resolved.stat().st_size
+              if size > MAX_FILE_BYTES:
+                  fail_closed(f"{label} file {rel} ({size} bytes) exceeds {MAX_FILE_BYTES}-byte cap; refusing incomplete audit.")
+              try:
+                  text = resolved.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  fail_closed(f"{label} file {rel} is binary or non-UTF-8; refusing incomplete text audit.")
+              if SECRET_LINE_RE.search(text):
+                  fail_closed(f"{label} file {rel} matched precautionary secret pattern; refusing upload and failing closed.")
+              if len(dest) >= MAX_INLINE_FILES:
+                  fail_closed(f"{label} collection exceeded {MAX_INLINE_FILES}-file cap while adding {rel}; refusing partial coverage.")
+              dest[rel] = text
+
+          # 1. Fail-closed audit across ALL changed entries (A, M, D, T)
+          council_files: dict[str, str] = {}
+          diff_paths: list[str] = []
+          non_deleted_changed: list[str] = []
+          deleted_protected_paths: list[str] = []
+
+          for status, rel in changed_entries:
+              if status == "T":
+                  fail_closed(f"PR contains git type-change (status T, e.g., symlink swap) on {rel}; refusing bypass.")
+              if merge_base_modes.get(rel) == "120000" or head_modes.get(rel) == "120000":
+                  fail_closed(f"PR modifies or introduces git symlink {rel}; refusing partial coverage.")
+              if SENSITIVE_NAME_RE.search(rel):
+                  fail_closed(f"PR touches sensitive filename {rel}; refusing upload and failing closed.")
+              if status == "D":
+                  if (
+                      is_benchguard_test_path(rel)
+                      or is_benchguard_grader_path(rel)
+                      or is_dockerfile_path(rel)
+                      or is_test_build_or_ci_config_path(rel)
+                      or rel.lower().startswith("tasks/")
+                  ):
+                      deleted_protected_paths.append(rel)
+                  diff_paths.append(rel)
+              else:
+                  load_safe_text_strict(rel, council_files, "Changed PR")
+                  non_deleted_changed.append(rel)
+                  diff_paths.append(rel)
+
+          if deleted_protected_paths:
+              fail_closed(
+                  "PR deletes evaluation test/grader/Dockerfile/tasks/test-build/CI config file(s) "
+                  f"{deleted_protected_paths}; refusing head-only audit bypass without manual maintainer review."
+              )
+
+          # Load existing tracked files cited in PR body (missing files remain absent so CouncilAudit flags hallucinated citations)
+          for match in re.finditer(r"\b([A-Za-z0-9_./\-]+?\.[A-Za-z0-9]+):L?\d+", pr_body):
+              cited = match.group(1)
+              if cited in tracked_files:
+                  load_safe_text_strict(cited, council_files, "PR-body cited")
+
+          diff_text = ""
+          if diff_paths:
+              full_diff_raw = subprocess.check_output(
+                  ["git", "--literal-pathspecs", "diff", merge_base, head_sha, "--", *diff_paths]
+              )
+              try:
+                  full_diff = full_diff_raw.decode("utf-8")
+              except UnicodeDecodeError:
+                  fail_closed("Unified diff contains non-UTF-8 bytes; refusing incomplete text audit.")
+              if SECRET_LINE_RE.search(full_diff):
+                  fail_closed("Unified diff matched precautionary secret pattern (base or head side); refusing upload.")
+              if len(full_diff) > MAX_DIFF_CHARS:
+                  fail_closed(
+                      f"Unified diff ({len(full_diff)} chars) exceeds {MAX_DIFF_CHARS}-char ceiling; refusing truncated audit."
+                  )
+              diff_text = full_diff
+
+          def encode_payload_strict(payload: dict, label: str) -> bytes:
+              encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+              if len(encoded) > MAX_SERIALIZED_BYTES:
+                  fail_closed(
+                      f"Serialized {label} request ({len(encoded)} bytes) exceeds {MAX_SERIALIZED_BYTES}-byte ceiling; "
+                      "refusing to drop files or truncate diff."
+                  )
+              return encoded
+
+          def post_json(path: str, payload: dict, label: str) -> dict:
+              data = encode_payload_strict(payload, label)
+              req = urllib.request.Request(
+                  f"{gateway}{path}",
+                  data=data,
+                  method="POST",
+                  headers={
+                      "Content-Type": "application/json",
+                      "X-API-Key": api_key,
+                  },
+              )
+              try:
+                  with opener.open(req, timeout=60) as resp:
+                      parsed = json.loads(resp.read().decode("utf-8"))
+                      if not isinstance(parsed, dict):
+                          raise ValueError("Gateway returned non-object JSON")
+                      return parsed
+              except (urllib.error.HTTPError, urllib.error.URLError, ValueError) as exc:
+                  err_detail = (
+                      exc.read().decode("utf-8", errors="replace")
+                      if isinstance(exc, urllib.error.HTTPError)
+                      else str(exc)
+                  )
+                  print(f"Gateway {path} failed: {err_detail}", file=sys.stderr)
+                  sys.exit(1)
+
+          def _is_nonneg_int(v) -> bool:
+              return isinstance(v, int) and not isinstance(v, bool) and v >= 0
+
+          failed = False
+
+          # 2. BenchGuard (case-insensitive trigger aligned with and extending benchguard_core.py extensions, plus Dockerfiles/tests/graders/tasks/.github/**)
+          bench_trigger = any(
+              is_dockerfile_path(rel)
+              or is_benchguard_test_path(rel)
+              or is_benchguard_grader_path(rel)
+              or is_test_build_or_ci_config_path(rel)
+              or rel.lower().startswith("tasks/")
+              or rel.lower().endswith(CODE_AND_CONFIG_EXTENSIONS)
+              for _, rel in changed_entries
+          )
+          if bench_trigger:
+              # Collect BenchGuard suite, Dockerfiles, and test/build/CI configs FIRST so PR-body refs can never crowd out tests
+              bench_files: dict[str, str] = {}
+              for root_meta in ("Dockerfile", "LICENSE", "LICENSE.txt", "pyproject.toml"):
+                  if root_meta in tracked_files:
+                      load_safe_text_strict(root_meta, bench_files, "BenchGuard metadata")
+              for rel in sorted(tracked_files):
+                  if (
+                      is_dockerfile_path(rel)
+                      or is_benchguard_test_path(rel)
+                      or is_benchguard_grader_path(rel)
+                      or is_test_build_or_ci_config_path(rel)
+                  ):
+                      load_safe_text_strict(rel, bench_files, "BenchGuard suite")
+              for rel in non_deleted_changed:
+                  load_safe_text_strict(rel, bench_files, "BenchGuard changed")
+
+              if not any(is_benchguard_test_path(k) or is_dockerfile_path(k) for k in bench_files):
+                  fail_closed(
+                      "BenchGuard triggered by code/config/CI changes, but repository contains no recognized "
+                      "git-tracked Dockerfile or BenchGuard test path (e.g. tests/, test_*, *_test.py, *.test.ts, *.spec.js); "
+                      "refusing silent skip. Customize is_benchguard_test_path if using non-standard test layouts."
+                  )
+
+              bg = post_json("/v1/benchguard/audit", {"inlineFiles": bench_files}, "BenchGuard")
+              bg_ok = bg.get("ok")
+              summary = bg.get("summary")
+              grade = bg.get("grade")
+              findings = bg.get("findings")
+              valid_severities = {"CRITICAL", "HIGH", "MEDIUM", "LOW"}
+
+              crit_raw = summary.get("criticalFindings") if isinstance(summary, dict) else None
+              high_raw = summary.get("highFindings") if isinstance(summary, dict) else None
+              total_raw = summary.get("totalFindings") if isinstance(summary, dict) else None
+              if (
+                  not isinstance(bg_ok, bool)
+                  or not isinstance(summary, dict)
+                  or not _is_nonneg_int(crit_raw)
+                  or not _is_nonneg_int(high_raw)
+                  or not _is_nonneg_int(total_raw)
+                  or grade not in ("PASS", "WARN", "FAIL")
+                  or (grade == "PASS" and bg_ok is not True)
+                  or not isinstance(findings, list)
+                  or not all(isinstance(f, dict) and f.get("severity") in valid_severities for f in findings)
+              ):
+                  print(f"[BenchGuard] Malformed gateway response schema (fail-closed): {bg}", file=sys.stderr)
+                  sys.exit(1)
+              counted_crit = sum(1 for f in findings if f.get("severity") == "CRITICAL")
+              counted_high = sum(1 for f in findings if f.get("severity") == "HIGH")
+              if counted_crit != crit_raw or counted_high != high_raw or len(findings) != total_raw:
+                  print(
+                      f"[BenchGuard] Inconsistent summary counts (total={total_raw}/{len(findings)}, "
+                      f"critical={crit_raw}/{counted_crit}, high={high_raw}/{counted_high}); fail-closed.",
+                      file=sys.stderr,
+                  )
+                  sys.exit(1)
+              print(
+                  f"[BenchGuard] grade={grade} ok={bg_ok} score={bg.get('overallScore')} "
+                  f"total={total_raw} critical={crit_raw} high={high_raw}"
+              )
+              for f in findings:
+                  if f.get("severity") in ("CRITICAL", "HIGH"):
+                      print(f"  {f.get('severity')} [{f.get('id')}] {f.get('file')}:{f.get('line')} - {f.get('message')}")
+              # Policy: FAIL or any CRITICAL finding blocks merge; WARN/HIGH is advisory unless tightened to `grade != "PASS" or high_raw > 0`.
+              if crit_raw > 0 or grade == "FAIL":
+                  failed = True
+          else:
+              print("[BenchGuard] Skipped (docs/non-code PR with no changed code, config, CI, or eval files).")
+
+          # 3. CouncilAudit pre-LLM file:line citation verifier & untrusted-fenced excerpt compiler
+          ca = post_json(
+              "/v1/councilaudit/audit",
+              {
+                  "mode": "slice",
+                  "title": pr_title,
+                  "draftText": pr_body,
+                  "unifiedDiff": diff_text,
+                  "inlineFiles": council_files,
+                  "tokenBudget": 3000,
+              },
+              "CouncilAudit",
+          )
+          ca_ok = ca.get("ok")
+          passed_flag = ca.get("citationCheckPassed")
+          missing = ca.get("hallucinatedCitations")
+          hall_count = ca.get("hallucinationCount")
+          if (
+              ca_ok is not True
+              or not isinstance(passed_flag, bool)
+              or not isinstance(missing, list)
+              or not all(isinstance(item, dict) for item in missing)
+              or not _is_nonneg_int(hall_count)
+              or hall_count != len(missing)
+              or (passed_flag and len(missing) > 0)
+          ):
+              print(f"[CouncilAudit] Malformed or inconsistent gateway response schema (fail-closed): {ca}", file=sys.stderr)
+              sys.exit(1)
+          print(
+              f"[CouncilAudit] briefSha256={ca.get('briefSha256')} "
+              f"estimatedTokens={ca.get('estimatedTokens')} "
+              f"hallucinationCount={hall_count} "
+              f"citationCheckPassed={passed_flag}"
+          )
+          if missing or not passed_flag:
+              failed = True
+              for item in missing:
+                  print(
+                      f"  HALLUCINATED CITATION [{item.get('code')}]: "
+                      f"{item.get('citation')} - {item.get('message')}"
+                  )
+
+          if failed:
+              sys.exit(1)
+          print("All PHR-HUB deterministic PR checks passed.")
+          PY
