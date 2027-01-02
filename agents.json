@@ -1,10 +1,11 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "publisher": "PHR-HUB Tools",
   "support_email": "haideng649@gmail.com",
   "actively_maintained": true,
   "homepage": "https://github.com/haideng649-a11y/agent-tools-showcase",
   "llms_txt": "https://raw.githubusercontent.com/haideng649-a11y/agent-tools-showcase/main/llms.txt",
+  "privacy_note": "Zero wallet custody; local CLI and hook source files emit zero outbound telemetry; hosted cloud endpoints follow their respective host provider (MCPize, Render, Apify) infrastructure logging policies.",
   "supported_ai_platforms": [
     "Claude Code",
     "Claude Desktop",
@@ -23,7 +24,7 @@
     "JetBrains AI",
     "OpenClaw / ClawHub",
     "Agensi",
-    "n8n AI Agents",
+    "n8n",
     "Dify",
     "Coze",
     "LangChain / LangGraph",
@@ -40,12 +41,15 @@
     "base_url": "https://phrhub-x402-gateway.onrender.com",
     "openapi_url": "https://phrhub-x402-gateway.onrender.com/openapi.json",
     "ard_catalog_url": "https://phrhub-x402-gateway.onrender.com/.well-known/ai-catalog.json",
+    "x402_discovery_url": "https://phrhub-x402-gateway.onrender.com/.well-known/x402.json",
+    "health_url": "https://phrhub-x402-gateway.onrender.com/health",
+    "ready_url": "https://phrhub-x402-gateway.onrender.com/ready",
     "billing_model": "x402-base-mainnet-usdc-pay-per-call",
     "endpoints": {
       "/v1/benchguard/audit": 0.05,
-      "/v1/councilaudit/audit": 0.05,
       "/v1/studiofx/process": 0.02,
       "/v1/unitecon/audit": 0.02,
+      "/v1/councilaudit/audit": 0.05,
       "/v1/safehook/verify-spec": 0.02
     }
   },
@@ -54,32 +58,54 @@
     "marketplace_url": "https://mcpize.com/mcp/phrhub-devsec-eval-mcp",
     "endpoint_url": "https://phrhub-devsec-eval-mcp.mcpize.run/mcp",
     "transport": "streamable-http",
+    "network": "base",
+    "asset": "usdc",
+    "recipient": "0x53F39a4C73c419c53b302904C21811B2c7c5Ba89",
     "billing_model": "x402-base-mainnet-usdc-pay-per-call",
     "tools": {
-      "benchguard_audit_eval": 0.05,
-      "councilaudit_slice_and_verify": 0.03,
-      "councilaudit_freeze_consensus": 0.02,
-      "safehook_audit_webhook_spec": 0.02
+      "benchguard_audit_eval": {
+        "price_usd": 0.05,
+        "description": "Audit AI evaluation & RL benchmarks for test leakage, Dockerfile cheating, weak static mutation coverage & invalid oracles."
+      },
+      "councilaudit_slice_and_verify": {
+        "price_usd": 0.03,
+        "description": "Verify AI PR reviews against source files, catch hallucinated file:line citations & slice token-budgeted diffs."
+      },
+      "councilaudit_freeze_consensus": {
+        "price_usd": 0.02,
+        "stateless": true,
+        "description": "Compare multi-reviewer verdicts across rounds, block regressions on approved criteria & emit SHA-256 audit receipt."
+      },
+      "safehook_audit_webhook_spec": {
+        "price_usd": 0.02,
+        "description": "Check webhook HMAC-SHA256 signatures, replay/duplicate defenses, strict JSON & static SSRF policy offline (test secrets only)."
+      }
     }
   },
   "hosted_mcp": {
     "provider": "Apify Hosted MCP",
     "transport": "streamable-http",
     "url": "https://mcp.apify.com/?tools=wrought_evidence/vaultlens-hyperliquid-vault-screener,wrought_evidence/bountyscout-paid-oss-web3-bounties,wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor,wrought_evidence/solpayguard-solana-pay-verifier,wrought_evidence/frameaudit-video-qa-beat-sync",
-    "billing_model": "pay-per-event"
+    "billing_model": "pay-per-event",
+    "platform_start_event_note": "Prices shown are FREE-tier custom event rates; Apify platform apify-actor-start ($0.00005/GB) applies per run alongside custom PPE events; empty/error runs incur $0.00 custom PPE event charge."
   },
   "local_stdio_mcp": {
     "name": "phr-hub-mcp",
     "version": "1.0.0",
     "transport": "stdio",
     "repo": "https://github.com/haideng649-a11y/phr-hub-mcp",
-    "command": "npx -y github:haideng649-a11y/phr-hub-mcp",
+    "command": "npx -y github:haideng649-a11y/phr-hub-mcp --profile dev",
+    "default_profile_if_omitted": "all",
     "profiles": ["all", "dev", "ecommerce", "crypto"],
     "billing_model": "free-local-preflight-plus-byok-apify-pay-per-event"
   },
   "storefronts": {
     "mcpize_x402_mcp": "https://mcpize.com/mcp/phrhub-devsec-eval-mcp",
-    "whop_all_access_and_kits": "https://whop.com/featherlight-flow/products/",
+    "whop_all_access_and_kits": {
+      "url": "https://whop.com/featherlight-flow/products/",
+      "subscription_monthly_usd": 9,
+      "disclosure": "Downloadable DIY self-hosted source kits + ongoing code updates across all 8 kits (not a hosted API key), or individual buyouts ($15-$29)."
+    },
     "payhip": "https://payhip.com/PHRHUBTools",
     "agensi": "https://www.agensi.io/creators/phr-hub-tools",
     "apify": "https://apify.com/wrought_evidence",
@@ -90,86 +116,99 @@
     {
       "id": "benchguard",
       "name": "BenchGuard",
-      "tagline": "Your eval is leaking. Catch SWE-bench/Docker test leakage, USER root escapes, assert True cheats & nop>0 reward hacking.",
+      "tagline": "Deterministic 4-gate Dockerfile leak, USER root, AST mutation & nop/oracle trace auditor for AI evals.",
       "trigger_intents": [
         "audit SWE-bench or Terminal-Bench task for test leakage",
         "check Dockerfile for COPY tests or USER root escape",
         "run AST mutation strength gate on evaluation tests",
-        "verify nop=0.0 and oracle=1.0 traces with SHA-256 receipt"
+        "verify nop=0.0 and oracle=1.0 traces with SHA-256 audit index"
       ],
-      "protocols": ["CLI", "HTTP JSON API", "x402", "SKILL.md"],
+      "protocols": ["MCPize x402 MCP", "x402 REST", "CLI", "HTTP JSON API", "SKILL.md", "Docker"],
       "channels": {
         "mcpize_x402_mcp": "https://mcpize.com/mcp/phrhub-devsec-eval-mcp",
+        "x402_api": "https://phrhub-x402-gateway.onrender.com/v1/benchguard/audit",
         "payhip_kit": "https://payhip.com/b/uq8zX",
+        "whop": "https://whop.com/featherlight-flow/products/",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
       },
-      "pricing": { "commercial_kit_usd": 29, "agensi_skill_usd": 19, "api_per_audit_usd": 0.05 }
+      "pricing": { "mcpize_per_call_usd": 0.05, "x402_rest_per_call_usd": 0.05, "commercial_kit_usd": 29, "agensi_skill_usd": 19 }
     },
     {
       "id": "studiofx",
       "name": "StudioFX Cutout & Shadow",
-      "tagline": "rembg cut it out. StudioFX makes it sellable. Pure-CPU halo removal, physical ground shadows & 3D promo badges.",
+      "tagline": "Pure-CPU Pillow + NumPy RGBA cutout defringe, recentering, synthesized ground contact shadow & 3x SSAA badges.",
       "trigger_intents": [
-        "add realistic studio ground shadow to transparent PNG cutout",
-        "remove rembg cutout edge halos and dust specks",
-        "batch render Amazon #FFFFFF product shots on CPU without GPU"
+        "add synthesized ground contact shadow to transparent RGBA PNG cutout",
+        "remove cutout edge halos and floating dust specks on CPU",
+        "batch render #FFFFFF product shots on CPU without GPU"
       ],
-      "protocols": ["CLI", "HTTP JSON API", "x402", "SKILL.md"],
+      "protocols": ["x402 REST", "CLI", "HTTP JSON API", "SKILL.md", "Docker"],
       "channels": {
         "x402_api": "https://phrhub-x402-gateway.onrender.com/v1/studiofx/process",
         "payhip_kit": "https://payhip.com/b/1SXuU",
+        "whop": "https://whop.com/featherlight-flow/products/",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
       },
-      "pricing": { "commercial_kit_usd": 19, "agensi_skill_usd": 12, "api_per_image_usd": 0.02 }
+      "pricing": { "x402_rest_per_call_usd": 0.02, "commercial_kit_usd": 19, "agensi_skill_usd": 12 }
     },
     {
       "id": "unitecon-adbleed",
       "name": "UnitEcon & AdBleed Guard",
-      "tagline": "See the break-even ROAS you actually need after returns. Post-return r/(1-r) math + Amazon/Google/EU PPC auditor.",
+      "tagline": "Post-return r/(1-r) break-even ROAS math, multi-locale PPC CSV auditor, OWASP-safe negatives & title guard.",
       "trigger_intents": [
-        "calculate post-return break-even ROAS and safe max CPA",
+        "calculate post-return break-even ROAS and safe max CPA under stated assumptions",
         "audit Amazon Ads or Google Ads search term CSV for bleeding keywords",
         "export OWASP formula-safe negative keyword CSV",
         "audit Amazon Shopify TikTok listing titles for duplicate stems"
       ],
-      "protocols": ["CLI", "HTTP JSON API", "x402", "SKILL.md", "Docker"],
+      "protocols": ["x402 REST", "CLI", "HTTP JSON API", "SKILL.md", "Docker"],
       "channels": {
         "x402_api": "https://phrhub-x402-gateway.onrender.com/v1/unitecon/audit",
         "payhip_kit": "https://payhip.com/b/72rfi",
+        "whop": "https://whop.com/featherlight-flow/products/",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
       },
-      "pricing": { "commercial_kit_usd": 19, "agensi_skill_usd": 12, "api_per_audit_usd": 0.02 }
+      "pricing": { "x402_rest_per_call_usd": 0.02, "commercial_kit_usd": 19, "agensi_skill_usd": 12 }
     },
     {
       "id": "councilaudit",
       "name": "CouncilAudit",
-      "tagline": "Catch AI-invented file:line citations before paying a reviewer model, slice untrusted-fenced diff excerpts & enforce Freeze-Green lock.",
+      "tagline": "Pre-LLM file:line citation verifier, untrusted-fenced diff excerpt slicer & Freeze-Green regression lock.",
       "trigger_intents": [
         "verify file:line citations in AI code review or PR description",
-        "slice minimal verbatim code excerpts from unified git diff to cut review tokens",
+        "slice verbatim code excerpts from unified git diff under token budget",
         "prevent Round 2 edits from regressing passing Round 1 review criteria"
       ],
-      "protocols": ["CLI", "HTTP JSON API", "x402", "SKILL.md", "SQLite WAL", "Docker"],
+      "protocols": ["MCPize x402 MCP", "x402 REST", "CLI", "HTTP JSON API", "SKILL.md", "SQLite WAL (local)", "Docker"],
+      "cloud_state_contract": "Hosted MCPize and Render endpoints are stateless (zero server DB; caller supplies prior round criteria/frozen state per request). Local CLI uses SQLite WAL.",
       "channels": {
         "mcpize_x402_mcp": "https://mcpize.com/mcp/phrhub-devsec-eval-mcp",
+        "x402_api": "https://phrhub-x402-gateway.onrender.com/v1/councilaudit/audit",
         "payhip_kit": "https://payhip.com/b/UhjEl",
+        "whop": "https://whop.com/featherlight-flow/products/",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
       },
-      "pricing": { "commercial_kit_usd": 19, "agensi_skill_usd": 15, "api_per_audit_usd": 0.05 }
+      "pricing": { "mcpize_slice_verify_usd": 0.03, "mcpize_freeze_consensus_usd": 0.02, "x402_rest_per_call_usd": 0.05, "commercial_kit_usd": 19, "agensi_skill_usd": 15 }
     },
     {
       "id": "purewhiteqa",
       "name": "PureWhiteQA",
-      "tagline": "35ms deterministic Amazon pure-white #FFFFFF checker & lossless edge-connected auto-fixer.",
+      "apify_v9_title": "Amazon Near-White #FFFFFF Audit & BG Whitener",
+      "tagline": "Audit Amazon (85% bbox fill), Shopify & eBay photos via near-white #FFFFFF thresholds, halos, fringes & shadow cliffs. Optional connected-BG whitening only (no resize). Zero LLMs (Apify API/MCP).",
       "trigger_intents": [
-        "check if product photo passes Amazon pure white #FFFFFF requirements",
-        "detect gray border halos or shadow cliffs on product images",
-        "losslessly fix off-white e-commerce background without washing out white products"
+        "check if product photo passes near-white #FFFFFF border thresholds and 85% bbox fill",
+        "detect cutout halos fringes or bottom shadow cliffs on product images",
+        "run edge-connected background whitening preserving interior white surfaces without resizing"
       ],
-      "protocols": ["Apify Hosted MCP", "Apify API", "CLI", "Browser Extension", "SKILL.md"],
+      "protocols": ["Apify Hosted MCP", "Apify API", "Python Core", "Browser Extension", "SKILL.md"],
+      "apify_ppe_events": {
+        "image-audited": { "eventTitle": "Product Image Audited", "price_usd": 0.008, "isOneTimeEvent": false },
+        "image-fixed": { "eventTitle": "Background Whitening Attempt", "price_usd": 0.02, "isOneTimeEvent": false }
+      },
       "channels": {
         "apify_mcp": "https://apify.com/wrought_evidence/purewhiteqa-ecommerce-white-bg-auditor",
         "payhip_kit": "https://payhip.com/b/VN3R5",
+        "whop": "https://whop.com/featherlight-flow/products/",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools",
         "freemius_pro": "https://checkout.freemius.com/app/52082/plan/92508/licenses/1/"
       },
@@ -178,10 +217,10 @@
     {
       "id": "agentguard-shadowsave",
       "name": "AgentGuard & ShadowSave",
-      "tagline": "1-click AI multi-file undo without touching .git + PreToolUse/Stop retry-loop breaker.",
+      "tagline": "Zero-.git-pollution Shadow Git multi-file checkpoints + deterministic Python PreToolUse/Stop retry-loop breaker.",
       "trigger_intents": [
-        "undo broken AI multi-file code edits without modifying git history",
-        "stop coding agent infinite retry loop burning API tokens"
+        "undo broken AI multi-file code edits without modifying project .git history",
+        "stop coding agent repetitive tool-call loops with Python PreToolUse/Stop hook"
       ],
       "protocols": ["VS Code Extension", "Open VSX Extension", "PreToolUse/Stop Hook", "SKILL.md"],
       "channels": {
@@ -189,6 +228,7 @@
         "open_vsx": "https://open-vsx.org/extension/agentguard/agentguard-shadowsave",
         "freemius_pro": "https://checkout.freemius.com/app/52078/plan/92506/licenses/1/",
         "payhip_kit": "https://payhip.com/b/lLRgx",
+        "whop": "https://whop.com/featherlight-flow/products/",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
       },
       "pricing": { "core": "free", "pro_monthly_usd": 2.99, "pro_lifetime_usd": 8.99, "commercial_kit_usd": 19, "agensi_skill_usd": 9 }
@@ -196,10 +236,10 @@
     {
       "id": "agentproof-gate",
       "name": "AgentProof Gate",
-      "tagline": "Free Stop-Gate hook verifying real test execution before an agent claims tests pass.",
+      "tagline": "Free MIT Stop-Gate hook verifying real test execution evidence before an agent claims tests pass.",
       "trigger_intents": [
         "verify coding agent actually ran tests before saying tests pass",
-        "enforce 2-strike freeze lock on failing automated edits"
+        "enforce 2-strike freeze lock on repeated failing automated edits"
       ],
       "protocols": ["VS Code Extension", "Open VSX Extension", "Stop Hook", "SKILL.md"],
       "channels": {
@@ -207,17 +247,21 @@
         "open_vsx": "https://open-vsx.org/extension/agentguard/agentproof-gate",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
       },
-      "pricing": { "community_edition": "free" }
+      "pricing": { "community_edition": "free", "license": "MIT" }
     },
     {
       "id": "vaultlens",
       "name": "VaultLens",
-      "tagline": "Screen 9,000+ Hyperliquid vaults in seconds, filtering out closed, micro-TVL & fake-APR blow-ups.",
+      "apify_v9_title": "Hyperliquid Vault Risk & Drawdown API (MCP)",
+      "tagline": "Screen Hyperliquid vaults via public endpoint. Filter TVL, age, APR & est. drawdown (drops closed & non-positive mo/all-time PnL) with risk flags. Apify API/MCP; JSON/CSV export. Not advice.",
       "trigger_intents": [
-        "screen Hyperliquid vaults by TVL drawdown and verified APR",
-        "filter out closed or high-drawdown Hyperliquid vaults"
+        "screen Hyperliquid vaults by TVL age APR and estimated drawdown",
+        "filter out closed or non-positive PnL Hyperliquid vaults with risk flags"
       ],
       "protocols": ["Apify Hosted MCP", "Apify API"],
+      "apify_ppe_events": {
+        "vault-scan": { "eventTitle": "Hyperliquid Vault Scan", "price_usd": 0.03, "isOneTimeEvent": true }
+      },
       "channels": {
         "apify_mcp": "https://apify.com/wrought_evidence/vaultlens-hyperliquid-vault-screener"
       },
@@ -226,11 +270,16 @@
     {
       "id": "bountyscout",
       "name": "BountyScout",
-      "tagline": "Find genuine open USD/USDC OSS & Web3 bounties from GitHub + Superteam with bots & traps stripped.",
+      "apify_v9_title": "GitHub Bounty & Web3 Finder (Bot & Spam Filter)",
+      "tagline": "Find public GitHub bounties, Algora-tagged issues & Superteam listings via Apify API/MCP. Filter rewards, spam & pre-assigned issues. Classify bots vs human proposals when comments are fetched.",
       "trigger_intents": [
-        "find open paid GitHub or Superteam Web3 bounties without spam or pre-assigned issues"
+        "find public GitHub bounties Algora issues and Superteam listings",
+        "filter spam and pre-assigned issues and classify bot vs human proposals"
       ],
       "protocols": ["Apify Hosted MCP", "Apify API"],
+      "apify_ppe_events": {
+        "verified-bounty": { "eventTitle": "Filtered Bounty Returned", "price_usd": 0.02, "isOneTimeEvent": false }
+      },
       "channels": {
         "apify_mcp": "https://apify.com/wrought_evidence/bountyscout-paid-oss-web3-bounties"
       },
@@ -239,27 +288,36 @@
     {
       "id": "solpayguard",
       "name": "SolPayGuard",
-      "tagline": "12-state zero-custody Solana Pay verifier catching fake USDC mints, 1-lamport drift & replay attacks.",
+      "apify_v9_title": "Solana Pay Anti-Spoof USDC & SOL Verifier API",
+      "tagline": "Read-only Solana Pay USDC & SOL verifier via Apify API/MCP. Checks mint, recipient, atomic amounts & finality; flags underpayments, verified repeats in-run & caller-supplied usedSignatures.",
       "trigger_intents": [
-        "verify Solana Pay USDC or SOL payment finality and mint authenticity",
-        "detect spoofed SPL tokens or replay attacks on Solana checkout"
+        "verify Solana Pay USDC or SOL payment finality recipient and mint authenticity",
+        "detect spoofed SPL mints underpayments and signature replays on Solana checkout"
       ],
-      "protocols": ["Apify Hosted MCP", "Apify API", "Framer Component", "Notion Ledger"],
+      "protocols": ["Apify Hosted MCP", "Apify API", "Local HTTP + MCP Server (ThreadingHTTPServer, /verify)", "Framer Component", "Notion Ledger"],
+      "apify_ppe_events": {
+        "tx-verified": { "eventTitle": "Solana Pay Transaction Check", "price_usd": 0.02, "isOneTimeEvent": false }
+      },
       "channels": {
         "apify_mcp": "https://apify.com/wrought_evidence/solpayguard-solana-pay-verifier",
-        "payhip_kit": "https://payhip.com/b/BkvNd"
+        "payhip_kit": "https://payhip.com/b/BkvNd",
+        "whop": "https://whop.com/featherlight-flow/products/"
       },
       "pricing": { "apify_per_tx_usd": 0.02, "commercial_kit_usd": 19 }
     },
     {
       "id": "frameaudit-beatcut",
       "name": "FrameAudit & BeatCut",
-      "tagline": "FFmpeg QA engine catching AI video black/frozen frames, clipping & computing beat-sync cut markers.",
+      "apify_v9_title": "FFmpeg Black-Frame Video QA & Beat Timestamps API",
+      "tagline": "FFmpeg zero-LLM video QA via Apify API/MCP (MP4/MOV/WebM, first 180s). Checks blackouts, freezes & flicker; outputs 5-frame strip, BPM (when >=2 rhythmic peaks) & up to 120 beat timestamps.",
       "trigger_intents": [
-        "check AI generated video for black frames frozen frames or audio clipping",
-        "extract millisecond audio beat cut markers and QA contact sheet"
+        "check MP4 MOV WebM video for blackouts freezes and flicker",
+        "extract 5-frame QA strip BPM and up to 120 beat timestamps"
       ],
       "protocols": ["Apify Hosted MCP", "Apify API"],
+      "apify_ppe_events": {
+        "video-audited": { "eventTitle": "Media File Audited", "price_usd": 0.05, "isOneTimeEvent": false }
+      },
       "channels": {
         "apify_mcp": "https://apify.com/wrought_evidence/frameaudit-video-qa-beat-sync"
       },
@@ -268,18 +326,21 @@
     {
       "id": "safehook",
       "name": "SafeHook",
-      "tagline": "Deterministic 6-check webhook security probe (HMAC, replay, NaN JSON, DNS-pinned SSRF) + Python SDK.",
+      "tagline": "Deterministic 6-check defensive webhook security probe (HMAC-SHA256, tampered signature, stale timestamp, replay, NaN/Infinity JSON, payload size cap) plus DNS-pinned SSRF guard and Python stdlib SDK.",
+      "selftest_command": "python3 -m src.main --selftest",
       "trigger_intents": [
-        "audit webhook endpoint for HMAC signature bypass replay attack or SSRF",
-        "harden Python webhook receiver against DNS rebinding and NaN JSON"
+        "audit authorized webhook endpoint for HMAC bypass replay attack NaN JSON or SSRF",
+        "harden Python webhook receiver with stdlib HMAC ReplayCache and SSRF guard"
       ],
-      "protocols": ["CLI", "HTTP JSON API", "Python SDK", "SKILL.md"],
+      "protocols": ["MCPize x402 MCP", "x402 REST", "CLI", "Python SDK", "SKILL.md", "Docker"],
       "channels": {
         "mcpize_x402_mcp": "https://mcpize.com/mcp/phrhub-devsec-eval-mcp",
+        "x402_api": "https://phrhub-x402-gateway.onrender.com/v1/safehook/verify-spec",
         "payhip_kit": "https://payhip.com/b/UcwPZ",
+        "whop": "https://whop.com/featherlight-flow/products/",
         "agensi_skill": "https://www.agensi.io/creators/phr-hub-tools"
       },
-      "pricing": { "commercial_kit_usd": 15, "agensi_skill_usd": 9, "api_per_probe_usd": 0.02 }
+      "pricing": { "mcpize_per_call_usd": 0.02, "x402_rest_per_call_usd": 0.02, "commercial_kit_usd": 15, "agensi_skill_usd": 9 }
     }
   ]
 }
